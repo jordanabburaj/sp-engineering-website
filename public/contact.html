@@ -45,7 +45,7 @@
       </div>
     </a>
         <!-- HAMBURGER -->
-    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
@@ -68,18 +68,19 @@
 
       <!-- Header -->
       <div class="contact-header">
-        <h1 class="section-title">Contact SP Engineering & Consultancy</h1>
-        <p>
-          For project inquiries, engineering consultations, or statutory coordination,
-          please reach out to us using the details below or submit your inquiry.
-        </p>
+        <h1 class="section-title">Get in touch</h1>
+        <p>Tell us about your project or contact our Chennai team.</p>
+        <div class="contact-switch" role="group" aria-label="Contact options" hidden>
+          <button type="button" aria-controls="inquiry-panel" aria-pressed="true">Send an inquiry</button>
+          <button type="button" aria-controls="office-panel" aria-pressed="false">Office &amp; team</button>
+        </div>
       </div>
 
       <!-- Two Column Layout -->
       <div class="contact-layout">
 
         <!-- LEFT: Contact Information -->
-        <div class="contact-info">
+        <div class="contact-info" id="office-panel">
         <!-- COMPANY ADDRESS & GST -->
           <div class="contact-address clean-address">
             <h4>Registered Office</h4>
@@ -174,8 +175,12 @@
         </div>
 
         <!-- RIGHT: Inquiry Form -->
-        <div class="contact-form-box">
+        <div class="contact-form-box" id="inquiry-panel">
           <h3>Send an Inquiry</h3>
+          <div class="stage" hidden>
+            <h3 tabindex="-1" aria-live="polite">Your details</h3>
+            <span>1 of 2</span>
+          </div>
 
           <form id="contactForm" method="POST" action="/contact-inquiry">
 
@@ -222,7 +227,7 @@
             </div>
 
             <div class="form-group">
-              <label>Company / Organization (Optional)</label>
+              <label>Company (optional)</label>
               <input type="text" name="company" maxlength="80">
             </div>
 
@@ -236,12 +241,14 @@
               <textarea name="message" rows="3" maxlength="700" required></textarea>
             </div>
 
+            <button type="button" class="career-btn" id="continue-inquiry" hidden>Continue</button>
+            <button type="button" id="edit-inquiry" hidden>Back</button>
             <button type="submit" class="career-btn">
               Send Inquiry
             </button>
 
             <p class="form-note">
-              Our team will respond within one working day.
+              We reply within one working day.
             </p>
 
             <p role="alert" class="form-error"></p>
@@ -255,25 +262,17 @@
   </section>
 
 </main>
-<footer class="footer reveal-footer">
-  <div class="container footer-grid">
-
-    <!-- Column 1: About -->
-    <div class="footer-about">
-      <h3>SP Engineering Consultancy</h3>
-      <p>
-        SP Engineering Consultancy delivers compliant, efficient, and reliable
-        MEP engineering and statutory liaison solutions. With strong technical
-        expertise and hands-on coordination with authorities, we ensure smooth
-        approvals, reduced client effort, and seamless project execution from
-        planning to final clearance.
-      </p>
+<footer class="site-end">
+  <div class="container">
+    <div class="end-row">
+      <div class="end-name">SP Engineering Consultancy</div>
+      <div class="end-actions">
+        <button type="button" aria-expanded="false" aria-controls="foot-links">Quick links</button>
+        <button type="button" aria-expanded="false" aria-controls="foot-contact">Contact &amp; hours</button>
+      </div>
+      <a href="contact.html" class="footer-btn">Request Consultation</a>
     </div>
-
-    <!-- Column 2: Quick Links -->
-    <div class="footer-links">
-      <h4>Quick Links</h4>
-      <ul>
+    <ul id="foot-links" hidden>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
@@ -282,66 +281,48 @@
         <li><a href="reviews.html">Reviews</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-    </div>
-
-    <!-- Column 3: Contact -->
-    <div class="footer-contact">
-      <h4>Contact</h4>
-
-      <div class="contact-item">
+    <div id="foot-contact" hidden>
+      <div class="end-office">
+        <div class="contact-item">
         <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
         <span class="text">Chennai, India</span>
       </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+919769755009">+91 9769755009</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+919003218716">+91 9003218716</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+918015519144">+91 8015519144</a>
-      </div>
-    </div>
-
-
-    <!-- Column 4: CTA + Hours -->
-    <div class="footer-cta">
-      <h4>Consultation</h4>
-      <p>Discuss your project requirements with our experts.</p>
-      <a href="contact.html" class="footer-btn">Request Consultation</a>
-
-      <div class="office-hours">
+        <div class="office-hours">
         <strong>Office Hours</strong>
         <p>Mon – Sat: 9:30 AM – 6:30 PM</p>
         <p>Sunday: Closed</p>
       </div>
+      </div>
+      <div class="end-reach">
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
+      </div>
+      </div>
+      <div class="end-reach">
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
+      </div>
+      </div>
     </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
+    <div class="end-legal">© <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.</div>
   </div>
 </footer>
 

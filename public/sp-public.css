@@ -100,11 +100,8 @@ body .hero .hero-stats h3 {color:white;font-size:clamp(23px,2vw,30px);margin-bot
 .landscape-fix .service-slider,.services-page section.services:last-child .service-slider {aspect-ratio:16/9}
 .slide,.service-slide {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s,transform .8s;transform:scale(1.025)}
 :is(.slide,.service-slide).active {opacity:1;transform:none}
-.media-tools {display:flex;gap:4px;align-items:center;position:absolute;bottom:12px;right:12px;background:white;border-radius:28px;padding:3px;box-shadow:0 2px 14px #083a7a22;color:var(--blue)}
-.media-tools button,.hamburger {align-items:center;justify-content:center;border-radius:50%;width:44px;height:44px;color:var(--blue);transition:background .2s}
-.media-tools button {display:flex}
-.media-tools button:hover,.hamburger:hover {background:var(--wash)}
-.media-tools output {font-size:13px;margin:0 7px 0 12px;font-variant-numeric:tabular-nums}
+.hamburger {align-items:center;justify-content:center;border-radius:50%;width:44px;height:44px;color:var(--blue);transition:background .2s}
+.hamburger:hover {background:var(--wash)}
 .clients .container {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:18px}
 body .clients .container h2 {margin:0;text-align:center}
 .logo-slider {cursor:grab;position:relative;padding:16px 0;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -147,18 +144,7 @@ body .contact-side-info p+p {margin-top:2px}
 .icon svg {width:17px;height:17px}
 .contact-info .contact-item {color:var(--blue)}
 .contact-item .text {overflow-wrap:anywhere}
-.contact-item a:hover,.footer-links a:hover {text-decoration:underline;text-underline-offset:4px}
-.footer {background:linear-gradient(135deg,var(--blue),var(--deep));color:#e6edf5;font-size:14px;padding-top:var(--space)}
-.footer-grid {display:grid;align-items:start;grid-template-columns:1.33fr minmax(122px,.65fr) minmax(332px,1.48fr) minmax(215px,1fr);gap:clamp(18px,2.4vw,36px)}
-body .footer :is(h3,h4) {color:white;font-size:17px;margin-bottom:16px}
-.footer-links ul {list-style:none}
-.footer-links a {display:inline-block;padding-bottom:7px}
-.footer-btn {color:var(--blue);background:white;font-size:14px;margin-top:16px;padding:11px 15px}
-.footer-btn:hover {background:#e6edf5}
-.office-hours {margin-top:20px}
-body .office-hours p+p {margin:0}
-.footer-bottom {margin-top:32px;padding:17px var(--edge);font-size:13px;border-top:1px solid #ffffff30;text-align:center}
-.footer :focus-visible {outline-color:#fff}
+.contact-item a:hover {text-decoration:underline;text-underline-offset:4px}
 /* Forms and dialogs */
 .contact-form-box,.review-form,.write-review-box .review-success,.application-box,.success-box {
   background:white;padding:clamp(20px,2.4vw,36px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)
@@ -209,7 +195,6 @@ body.modal-open,body:has(.success-modal[style*="flex"]) {overflow:hidden}
 #resumeInput::file-selector-button {background:var(--wash);border:0;border-radius:4px;padding:9px;color:var(--blue);cursor:pointer}
 /* Breakpoints depend on available width, including tablet split view. */
 @media(max-width:1199px) {
-  .footer-grid {grid-template-columns:1.15fr 1fr;gap:30px}
   .service-list:has(> :nth-child(5):last-child),.latest-reviews-grid,.digital-section .service-list {grid-template-columns:repeat(3,minmax(0,1fr))}
   .digital-section .service-list {grid-template-columns:repeat(2,minmax(0,1fr))}
   .contact-layout {grid-template-columns:1fr 1.2fr}
@@ -230,15 +215,11 @@ body.modal-open,body:has(.success-modal[style*="flex"]) {overflow:hidden}
   nav a[aria-current],nav a:hover {background:var(--wash)}
 }
 @media(max-width:980px) {
-  .contact-layout {grid-template-columns:1fr}
-  .contact-info {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .contact-form-box {grid-row:1}
   .contact-header {max-width:none}
   .service-list,.service-list:has(> :nth-child(5):last-child),.reviews-grid,.latest-reviews-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-grid {grid-template-columns:1fr 1fr}
   .hero-stats > div {width:75%}
   .service-row,.service-row.reverse,.team-layout,.about-grid {grid-template-columns:1fr 1fr}
-  .footer-grid {grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px) {
   .hero-grid,.about-grid,.team-layout,.service-row,.service-row.reverse,.career-layout,.write-review-box,
@@ -252,18 +233,14 @@ body.modal-open,body:has(.success-modal[style*="flex"]) {overflow:hidden}
   .hero-stats div > span {font-size:12px;display:block;line-height:1.5;margin-top:6px}
   .drawing {display:none}
   .career-logo,.about-image img {max-height:260px}
-  .footer-grid,.contact-info {grid-template-columns:1fr}
-  .footer-links ul {display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .footer .contact-item {margin-top:12px}
-  .footer-bottom {padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .contact-info,.contact-layout {grid-template-columns:1fr}
+  .contact-form-box {grid-row:1}
   .brand {gap:8px}
   .brand-title {font-size:clamp(14px,3.6vw,19px)}
   .brand span {font-size:clamp(9px,2vw,11px);letter-spacing:.07em}
   .logo-img {width:46px;height:46px}
   .header-flex {gap:5px}
   .career-cta {text-align:center}
-  .media-tools {gap:0;padding:1px}
-  .media-tools output {margin-inline:8px}
 }
 @media(max-width:590px) {
   .service-list,.service-list:has(> :nth-child(5):last-child),.digital-section .service-list,.reviews-grid,.latest-reviews-grid,
@@ -303,11 +280,7 @@ body.modal-open,body:has(.success-modal[style*="flex"]) {overflow:hidden}
 @media (min-width:981px) {
   #contactForm .form-group:has(select),#contactForm .form-group:has([name=phone]) {grid-column:1/-1}
 }
-@media(max-width:760px) {
-  .footer-links a {min-height:40px}
-  .footer-contact a {display:inline-block;min-height:30px}
-  .footer-contact .contact-item {margin-top:6px}
-}
+
 
 /* Line drawings share a fixed column so captions align when they wrap. */
 .detail-row {display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:14px;padding-block:10px}
@@ -316,14 +289,641 @@ body.modal-open,body:has(.success-modal[style*="flex"]) {overflow:hidden}
 .detail-row + .detail-row {border-top:1px solid var(--line)}
 .about-points:has(.detail-row) {margin-top:12px}
 .career-section h3 {margin-bottom:8px}
-.footer-grid .icon {width:18px;justify-content:center}
-.footer .footer-grid .contact-item {line-height:1.65}
-.footer-bottom {font-variant-numeric:tabular-nums;text-wrap:balance}
 @media (max-width:760px) {
-  .footer-grid {gap:22px}
-  .footer-grid > div + div {padding-top:20px;border-top:1px solid #ffffff30}
-  .footer-grid .footer-links ul {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:0}
   .detail-row {gap:10px}
   .whatsapp-float {bottom:calc(10px + env(safe-area-inset-bottom))}
-  body:has(.whatsapp-float) .footer-bottom {padding-inline:60px}
+}
+
+/* Services. Keep the scope available without requiring a long first read. */
+[hidden] {display:none!important}
+.scope {margin-top:10px;color:var(--blue);font-size:14px}
+.scope summary,.scope-toggle {min-height:44px;display:inline-flex;align-items:center;gap:10px;list-style:none;cursor:pointer;font-weight:500}
+.scope summary::-webkit-details-marker {display:none}
+.scope summary::after,.scope-toggle::after {
+  content:"";display:inline-block;width:14px;height:14px;flex:none;
+  background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat;
+  transition:transform .22s
+}
+.scope[open] summary::after,.scope-toggle[aria-expanded=true]::after {transform:rotate(45deg)}
+.scope ul {list-style:none;border-top:1px solid var(--line);color:#333}
+.scope li {padding:10px 0 10px 16px;position:relative;border-bottom:1px solid var(--line)}
+.scope li::before {content:"";position:absolute;left:1px;top:1.4em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.service-row .service-text h3 {font-size:clamp(23px,2.3vw,32px);text-wrap:balance}
+.service-row .service-text p {max-width:52ch;font-size:16px}
+.services-page .service-row {align-items:start}
+.service-row .service-text {padding-top:clamp(12px,3vw,45px)}
+.services-page .service-slider {aspect-ratio:1.55}
+.services-page .landscape-fix .service-slider,.services-page .services:last-child .service-slider {aspect-ratio:16/9}
+.services-page .service-image {align-self:center}
+
+/* The menu stays anchored to the header, even on a short landscape screen. */
+@media (max-width:1120px) {
+  .header-flex .hamburger {
+    gap:4px;border-radius:14px;border:1px solid #0f4c811c;
+    background:linear-gradient(155deg,#fff,#f1f4f8);box-shadow:inset 0 1px 1px white,0 2px 5px #0f4c810a;
+    transition:background .22s,transform .2s
+  }
+  .header-flex .hamburger:active {transform:scale(.94)}
+  .header-flex .hamburger span {border-radius:4px;height:2px;width:20px}
+  .header-flex .hamburger span:nth-child(2) {width:14px;align-self:center;margin-left:6px}
+  .header-flex .hamburger.active {color:white;background:var(--blue);box-shadow:none}
+  .header-flex .hamburger.active span:first-child {transform:translateY(6px) rotate(45deg)}
+  .header-flex .hamburger.active span:last-child {transform:translateY(-6px) rotate(-45deg)}
+  .header-flex nav {
+    top:calc(100% + 7px);width:min(396px,100% - 2 * var(--edge));border-radius:18px;
+    padding:10px;background:rgba(255,255,255,.98);backdrop-filter:blur(18px);
+    box-shadow:0 16px 50px #083a7a21,0 2px 6px #083a7a09;
+    max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px - env(safe-area-inset-bottom));
+    overscroll-behavior:contain;transform-origin:top right
+  }
+  .header-flex nav a {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px;
+    min-height:48px;font-size:16px;letter-spacing:-.02em;border-radius:10px;white-space:normal}
+  .header-flex nav a::after {
+    content:"";position:static;display:block;flex:none;background:none;width:8px;height:8px;
+    border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.55
+  }
+  .header-flex nav a[aria-current] {background:var(--wash);font-weight:600}
+  .header-flex nav a[aria-current]::after {border:0;background:currentColor;border-radius:50%;opacity:1}
+  .header-flex nav.active {animation:menu-in .23s ease-out both}
+  @keyframes menu-in {from {opacity:0;transform:scale(.97) translateY(-6px)}}
+}
+/* Contact. Only apply the compact layout after the controls are active. */
+@media (max-width:980px) {
+  .contact-page.compact {padding-block:24px 30px}
+  .compact .contact-header {margin:0 auto 16px}
+  .compact .contact-header,.compact .contact-layout {max-width:660px;margin-inline:auto}
+  body .compact .contact-header h1 {margin-bottom:5px;font-size:30px;letter-spacing:-.04em}
+  .compact .contact-header p {font-size:14px;line-height:1.55;color:#555}
+  .compact .contact-switch {display:grid;grid-template-columns:1fr 1fr;background:#0f4c810c;border-radius:13px;padding:4px;margin-top:18px}
+  .contact-switch button {border-radius:10px;font-size:14px;font-weight:500;min-height:44px;line-height:1.3;padding:6px;color:#555}
+  .contact-switch [aria-pressed=true] {background:white;box-shadow:0 1px 5px #083a7a1a;color:var(--blue)}
+  .compact .contact-form-box {padding:clamp(16px,4.4vw,24px);border-radius:17px;box-shadow:0 6px 22px #083a7a08}
+  .compact .contact-form-box > h3 {display:none}
+  .stage {position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;margin-bottom:15px}
+  .stage::before,.stage::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;border-radius:4px;background:var(--wash)}
+  .stage::after {background:var(--blue);width:50%;transition:width .22s}
+  .stage.second::after {width:100%}
+  body .compact .stage h3 {margin:0;font-size:19px}
+  .stage span {font-size:13px;color:#555}
+  .compact #contactForm {gap:13px;grid-template-columns:1fr 1fr}
+  .compact #contactForm .form-group {grid-column:1/-1}
+  .compact #contactForm .form-group > label {font-size:13px;margin-bottom:4px}
+  .compact #contactForm :is(select,input,textarea) {padding:9px 11px;min-height:46px;font-size:16px;line-height:1.45}
+  .compact #contactForm textarea {min-height:80px}
+  .compact #contactForm .counter {font-size:12px;margin:0}
+  .compact #contactForm #edit-inquiry {grid-column:1;border-radius:8px;color:var(--blue);background:var(--wash);font-weight:500}
+  .compact #contactForm button[type=submit] {grid-column:2;padding-inline:8px}
+  .compact #contactForm .form-note {font-size:12px;text-align:center}
+  .compact #contactForm .form-error {margin:0}
+  .compact #inquiry-panel {scroll-margin-top:10px}
+  .compact .contact-info {gap:12px}
+  .compact .contact-person-card,.compact .contact-address {padding:17px}
+}
+@media(max-width:760px) {
+  .service-row .service-text {padding:0}
+  .services-page .service-row {gap:13px}
+  .services-page .service-row + .service-row {margin-top:26px;padding-top:26px}
+  .service-row .service-text p {font-size:15px;line-height:1.65}
+  .service-row .scope {margin-top:3px}
+  .services-page .service-row .service-text h3 {margin-bottom:7px}
+  .services-page .service-slider {aspect-ratio:1.45}
+  .service-list > div {box-shadow:none}
+}
+@media(max-width:365px) {
+  :root {--edge:14px}
+  .brand-title {font-size:13px}
+  .logo-img {width:39px;height:39px}
+  .brand span {font-size:8px}
+  .contact-switch button {font-size:13px}
+  .compact #contactForm {gap:11px}
+  .compact #contactForm .career-btn {font-size:14px}
+  body .hero .hero-text h2 {font-size:clamp(26px,8.6vw,31px);overflow-wrap:anywhere}
+  .service-list > div {padding:14px;gap:5px 9px}
+  .rating-input {gap:0}
+  .rating-input label {font-size:30px}
+}
+@media(max-width:760px) {
+  .compact #inquiry-panel .stage h3:focus {outline-offset:2px}
+}
+@media(max-width:319px) {
+  .brand span {letter-spacing:0}
+  .contact-switch button {overflow-wrap:anywhere}
+  body .hero .hero-stats h3 {font-size:14px}
+  .hero-stats div > span {font-size:11px}
+  .service-list > div {grid-template-columns:25px 1fr}
+  .about-text,.service-list,.contact-page,.career-page {overflow-wrap:anywhere}
+  .compact #contactForm #edit-inquiry,.compact #contactForm button[type=submit] {grid-column:1/-1;min-height:44px}
+}
+
+
+/* Keep the footer at the bottom on short pages without covering longer content. */
+body:not(.feedback-page) {
+  display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
+}
+body > .header,body > .page-content,body > .site-end {flex:none;min-width:0}
+body > .site-end {margin-block-start:auto}
+
+/* A single compact footer, with additional information available on demand. */
+.site-end {background:linear-gradient(115deg,var(--deep),var(--blue));color:#fff;font-size:14px}
+.site-end :focus-visible {outline-color:#fff}
+.end-row,.end-actions {display:flex;align-items:center}
+.end-row {padding-block:18px;gap:clamp(18px,3vw,44px)}
+.end-name {margin-right:auto;font-size:clamp(16px,1.4vw,20px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+.end-actions {gap:clamp(16px,2.2vw,34px)}
+.end-actions button {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;font-size:14px;font-weight:500}
+.end-actions button::after {content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
+.end-actions [aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+.site-end .footer-btn {margin:0;min-height:44px;white-space:nowrap;padding:10px 16px;font-size:14px;background:white;color:var(--blue)}
+.end-legal {border-top:1px solid #ffffff35;padding:12px 0 calc(12px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#e6edf5;text-wrap:balance}
+.site-end #foot-links,.site-end #foot-contact {border-top:1px solid #ffffff35;padding-block:14px;list-style:none}
+#foot-links {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px}
+#foot-links a {display:inline-flex;align-items:center;min-height:40px}
+.site-end :is(#foot-links,#foot-contact) a:hover {text-decoration:underline;text-underline-offset:4px}
+#foot-contact {display:grid;grid-template-columns:1fr 1.35fr .7fr;gap:16px 32px;align-items:start;font-size:14px}
+#foot-contact .contact-item {margin:0;min-height:34px}
+#foot-contact .office-hours {margin-top:6px;font-size:13px}
+.site-end .office-hours p+p {margin:0}
+@media(max-width:960px) {
+  .end-row {display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding-block:14px 0}
+  .end-actions {grid-row:2;grid-column:1/-1;justify-content:center;gap:34px}
+  #foot-contact {grid-template-columns:1fr 1.3fr;gap:8px 16px}
+  .end-office {grid-row:1/3}
+}
+@media(max-width:620px) {
+  .end-name {font-size:15px;text-wrap:balance}
+  .site-end .footer-btn {white-space:normal;font-size:12px;line-height:1.25;padding:7px 10px;max-width:138px;gap:7px}
+  .site-end .footer-btn::after {width:6px;height:6px}
+  .end-actions {justify-content:space-around;gap:12px}
+  .end-actions button {font-size:13px;gap:8px}
+  .end-legal {font-size:11px;line-height:1.5;padding-block:9px calc(9px + env(safe-area-inset-bottom))}
+  #foot-links {display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  #foot-links a {min-height:44px}
+  #foot-contact {grid-template-columns:1fr;gap:4px}
+  .end-office {grid-row:auto}
+  #foot-contact .office-hours {margin:0 0 12px}
+  #foot-contact .contact-item {min-height:38px}
+}
+@media(max-width:359px) {
+  .end-row {gap:2px 6px}
+  .end-name {font-size:13px}
+  .site-end .footer-btn {max-width:108px}
+  .end-actions button {font-size:12px}
+}
+@media(max-width:960px) {
+  body:has(.whatsapp-float) .end-actions {padding-right:40px;gap:10px}
+  body:has(.whatsapp-float) .end-legal {padding-inline:36px}
+}
+@media(max-width:760px) {
+  .about-page .about-portrait-float {display:none}
+  .about-page .team-layout {display:block}
+}
+
+/* Review dialog. Keep submission and confirmation in the same surface. */
+body:has(#write-review[open]) {overflow:hidden}
+#write-review {
+  padding:0;border:0;border-radius:20px;background:#fff;color:#1a1a1a;
+  width:min(530px,100% - 32px);max-width:none;max-height:90vh;max-height:90dvh;overflow:auto;
+  margin:auto;box-shadow:0 24px 84px #083a7a33;overscroll-behavior:contain
+}
+#write-review:not([open]) {display:none}
+#write-review::backdrop {background:rgb(6 26 49 / .48);backdrop-filter:blur(4px)}
+.review-sheet {padding-inline:clamp(18px,4vw,30px);padding-bottom:24px}
+.sheet-bar {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;background:white;gap:12px;padding-block:16px 12px}
+body .sheet-bar h2 {margin:0;font-size:23px}
+#closeReview {display:grid;place-items:center;background:var(--wash);color:var(--blue);height:44px;width:44px;flex:none;border-radius:50%}
+#write-review .review-form {box-shadow:none;border:0;border-radius:0;padding:0}
+#write-review .form-group {margin-bottom:12px}
+#write-review .form-group textarea {resize:vertical;min-height:108px;height:125px}
+#write-review .review-form-note {font-size:12px;text-align:center}
+#write-review .review-success {padding-block:12px;outline:none}
+.reviews-page .google-review-section {padding-block:22px}
+.reviews-page .google-review-box {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;background:none;padding:0}
+body .reviews-page .google-review-box h2 {font-size:20px;margin:0}
+.reviews-page .google-review-box a {margin:0}
+@media(max-width:620px) {
+  #write-review {width:100%;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+  .review-sheet {padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  body .sheet-bar h2 {font-size:20px}
+  #write-review .sheet-bar {padding-block:12px}
+  body .reviews-header h1 {margin-bottom:10px}
+  .reviews-header p {font-size:15px}
+  .reviews-page .google-review-box {flex-direction:column}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #write-review[open] {animation:arrive .25s ease-out}
+  #foot-contact:not([hidden]),#foot-links:not([hidden]) {animation:arrive .2s ease-out}
+}
+
+/* Select a discipline, then a position. */
+.jobs-heading,.jobs-intro,.job-more {display:flex;align-items:center;justify-content:space-between;gap:20px}
+.jobs-heading p {max-width:66ch}
+body .jobs-heading h1 {margin-bottom:12px}
+.jobs-intro {margin:28px 0 14px;justify-content:flex-start;align-items:baseline}
+body .jobs-intro h2 {margin-bottom:0;font-size:23px}
+.jobs-intro p {color:#555;font-size:14px}
+.job-filter {display:inline-flex;gap:4px;padding:4px;border-radius:13px;background:var(--wash);max-width:100%}
+.job-filter button {border-radius:10px;font-weight:500;color:#555;min-height:44px;padding:8px 22px;font-size:14px;transition:background .2s}
+.job-filter button[aria-pressed=true] {color:var(--blue);background:white;box-shadow:0 1px 5px #083a7a1a}
+.career-page .job-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:16px 0 22px}
+.job-card {text-align:left;width:100%;height:100%;display:flex;flex-direction:column;position:relative;align-items:flex-start;
+  gap:6px;padding:20px;border:1px solid var(--line);border-radius:14px;background:white;transition:transform .2s,box-shadow .2s,border-color .2s}
+.job-card svg {width:26px;height:26px;color:var(--blue);margin-bottom:10px}
+.job-card::after {content:"";position:absolute;right:19px;top:22px;width:8px;height:8px;border:solid var(--blue);border-width:1.5px 1.5px 0 0;opacity:.7;transform:rotate(45deg)}
+.role-title {font-size:17px;color:var(--blue);line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.role-detail {font-size:14px;color:#555;line-height:1.45}
+.job-more {border-top:1px solid var(--line);padding-top:16px;align-items:flex-start}
+.job-more .career-btn {flex:none}
+@media(min-width:600px) {
+  .service-scope h4 {font-size:15px;margin:16px 0 9px;letter-spacing:0}
+  .service-scope li {padding-block:8px;line-height:1.55}
+  .service-scope li::before {top:1.23em}
+  .services-page .service-text:has(.service-scope) {align-self:center;padding-top:0}
+  .services-page .service-row:has(.service-scope) {align-items:center}
+}
+@media(min-width:761px) and (max-width:1100px) {
+  .service-row:has(.service-scope) .service-slider {aspect-ratio:1.16}
+  .service-row:has(.service-scope) .service-text p {font-size:15px}
+  .service-scope li {padding-block:7px}
+}
+.why-fix .commitment-text {max-width:76ch;line-height:1.7}
+.why-fix .container {align-items:start}
+@media(min-width:761px) {
+  .commitment.why-fix .container {grid-template-columns:1fr 2fr}
+  body .why-fix .section-title {margin-bottom:0}
+}
+@media(max-width:760px) {
+  .why-fix .commitment-text {font-size:15px}
+}
+.job-benefits {margin:0}
+.job-benefits .scope-toggle {gap:12px;font-size:16px}
+.job-benefits .career-points {color:#333}
+.job-benefits li::before {display:none}
+.job-benefits li.detail-row {padding:10px 0;border-bottom:0}
+@media(hover:hover) {
+  .job-card:hover {transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfd9e5}
+}
+@media(max-width:1000px) {
+  .career-page .job-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:760px) {
+  .page-content .career-page {padding-block:24px}
+  .jobs-heading p {font-size:14px}
+  body .jobs-heading h1 {font-size:clamp(24px,5vw,30px);margin-bottom:8px}
+  .jobs-intro {margin:20px 0 10px;justify-content:space-between;flex-wrap:wrap;gap:3px 10px}
+  body .jobs-intro h2 {font-size:18px}
+  .jobs-intro p {font-size:12px}
+  .job-filter {display:grid;grid-template-columns:1.15fr .8fr 1fr;gap:2px}
+  .job-filter button {font-size:13px;padding:7px 3px}
+  .career-page .job-list {margin:12px 0 15px;gap:10px}
+  .job-list li:only-of-type,.job-list li[data-category="internship"] {grid-column:1/-1}
+  .job-card {padding:14px;gap:4px}
+  .job-card svg {height:22px;width:22px;margin-bottom:7px}
+  .job-card::after {right:15px;top:18px}
+  .role-title {font-size:15px}
+  .role-detail {font-size:12px}
+  .job-more {display:grid;grid-template-columns:1fr;gap:10px;padding-top:4px}
+}
+@media(max-width:359px) {
+  .job-filter button {font-size:11px;padding-inline:0}
+  .job-card {padding:10px}
+  .role-title {font-size:13px}
+  .role-detail {font-size:11px}
+  .job-card::after {right:12px;top:14px}
+}
+.reviews-header #openReview {margin-top:18px}
+.site-end .end-actions button {line-height:1.3}
+.site-end #foot-contact .icon {width:18px;flex:none}
+body:not(.feedback-page) .site-end .end-legal {line-height:1.45}
+
+/* Home. Keep the swipe track and adjust its measured cells only on wide screens. */
+@media(min-width:1121px) {
+  .page-content > .career {padding-block:36px 16px}
+  body .career .section-title {margin-bottom:10px}
+  .page-content > .clients {padding-block:16px 20px}
+  .clients .container {gap:12px}
+  .logo-track {gap:clamp(32px,3vw,48px)}
+  .logo-track img {width:clamp(162px,14vw,202px);height:76px}
+  .logo-track img[src*="andritz" i] {height:30px}
+  .logo-slider {padding-block:10px}
+}
+.latest-reviews-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.reviews-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+:is(.reviews-grid,.latest-reviews-grid) > article:only-child {width:100%;max-width:76ch;justify-self:center}
+
+/* Keep the introduction alongside the photo, with all four specialties below. */
+@media(min-width:761px) and (max-width:1120px) {
+  .about-page .page-content > .about:first-child {padding-block:24px}
+  .about-page .about-grid:has(.about-slider-main) {
+    grid-template-columns:1.15fr 1fr;align-items:stretch;gap:14px 24px
+  }
+  .about-page .about-grid:has(.about-slider-main) .about-text {display:contents}
+  .about-page .about-grid:has(.about-slider-main) h1 {grid-column:1/-1;margin:0}
+  .about-page .about-grid:has(.about-slider-main) p {grid-column:1;font-size:15px;margin:0}
+  .about-page .about-grid:has(.about-slider-main) .about-points {
+    grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin:0
+  }
+  .about-page .about-points .detail-row {border-top:1px solid var(--line)}
+  .about-page .about-slider:has(.about-slider-main) {position:relative;grid-column:2;grid-row:2/4;min-height:245px}
+  .about-page .about-slider-main {position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%}
+}
+.why-short,.review-guide {display:none}
+@media(max-width:599px) {
+  .why-fix .commitment-text .why-short {display:block}
+  .why-fix .why-short ~ p {display:none}
+  .page-content > .why-fix {padding-block:22px}
+  body .why-fix h2.section-title {font-size:21px;margin-bottom:8px}
+}
+
+/* A larger final row places the application action beneath the illustration. */
+body > .careers-main,.careers-main .career-page,.careers-main .career-page > .container {
+  display:flex;flex-direction:column;flex:1 0 auto
+}
+.job-action {display:grid;gap:14px;align-content:center}
+.job-action .career-btn {width:100%;padding-inline:12px}
+.job-action .jobs-image {width:100%;height:clamp(176px,23vw,265px);object-fit:contain}
+@media(min-width:600px) {
+  .job-filter {align-self:flex-start}
+  .career-page .job-list:has([data-category=digital]:not([hidden])):not(:has([data-category=engineering]:not([hidden]))) {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .career-page .job-list li[data-category=internship] {grid-column:1/-1}
+  .career-page .job-more {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,36%);
+    gap:clamp(18px,4vw,60px);align-items:center;padding-block:20px 0;flex:1 0 auto
+  }
+  .job-action {width:min(100%,390px);justify-self:end}
+  .job-more .job-benefits h2 {font-size:clamp(21px,2vw,26px);margin-bottom:14px}
+  .job-more .job-benefits li.detail-row {padding-block:13px}
+}
+@media(min-width:600px) and (max-width:1120px) and (orientation:portrait) {
+  .jobs-image {min-height:clamp(210px,24vh,330px)}
+  .job-more .job-benefits li.detail-row {padding-block:clamp(12px,1.6vh,24px)}
+  .job-card {padding-block:clamp(17px,2.2vh,30px)}
+}
+@media(max-width:599px) {
+  .job-action .jobs-image {display:none}
+  .career-page .job-more {display:flex;flex-direction:column;align-items:stretch;flex:1 0 auto}
+  .job-action {margin-top:auto}
+  .application-tip {background:var(--paper);border-radius:12px;padding:14px 16px;color:var(--deep);font-size:14px}
+  body .job-action p + p {margin-top:0}
+  .career-page .job-more:has(.application-tip:not([hidden])) .detail-row {padding-block:8px;font-size:14px}
+}
+
+/* Tablet contact. Pair related fields and let each card size itself to its contents. */
+@media (min-width:600px) and (max-width:1120px),
+       (min-width:1121px) and (max-width:1366px) and (pointer:coarse) {
+  body > .page-content:has(.contact-page) {background:var(--paper);flex:1 0 auto}
+  .contact-page > .container {max-width:1000px}
+  .contact-page .contact-header {margin-bottom:20px}
+  .contact-page .contact-layout {grid-template-columns:minmax(0,1fr);gap:20px;reading-flow:grid-rows}
+  .contact-page .contact-form-box {grid-row:1;align-self:start;padding:clamp(18px,3vw,30px)}
+  body .contact-form-box h3 {margin-bottom:16px;font-size:21px}
+  #contactForm {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
+  .contact-page #contactForm > .form-group:has(input,select) {grid-column:span 1}
+  .contact-page #contactForm > .form-group:has(textarea) {grid-column:1/-1}
+  #contactForm .form-group > label {font-size:13px;margin-bottom:4px}
+  #contactForm textarea {min-height:96px}
+  #contactForm .counter {font-size:12px;margin-top:2px}
+  #contactForm button[type=submit] {grid-column:1;min-height:48px}
+  #contactForm .form-note {grid-column:2;align-self:center;line-height:1.5}
+  .contact-page .contact-info {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .contact-page :is(.contact-address,.contact-person-card) {
+    padding:clamp(16px,2.2vw,24px);font-size:14px;line-height:1.5;overflow-wrap:anywhere
+  }
+  .contact-page .contact-side-info {font-size:13px;margin-top:12px;padding-top:10px}
+  .contact-page .contact-item {gap:7px;font-size:13px}
+  .contact-page .designation {margin-bottom:10px}
+}
+
+@media(min-width:600px) and (max-width:1120px) {
+  body > .reviews-page {background:var(--paper);flex:1 0 auto;display:flex;flex-direction:column}
+  .reviews-page .reviews-hero {display:flex;align-items:center;flex:1 0 auto;padding-block:30px}
+  .reviews-header {border:1px solid var(--line);border-radius:18px;background:white;padding:clamp(24px,4vw,44px);box-shadow:var(--shadow)}
+  body .reviews-header h1 {margin-bottom:10px}
+  .reviews-page:has(.reviews-section[hidden] [data-state]) .review-guide {
+    display:block;max-width:660px;text-align:left;margin:32px auto 4px
+  }
+  body .review-guide h2 {font-size:21px;margin:0 0 16px}
+  .review-guide ul {list-style:none;counter-reset:prompt}
+  .review-guide li {
+    counter-increment:prompt;display:grid;grid-template-columns:42px 1fr;
+    gap:2px 14px;border-top:1px solid var(--line);padding:18px 0;font-size:15px
+  }
+  .review-guide li::before {
+    content:counter(prompt,decimal-leading-zero);grid-row:1/3;
+    display:grid;place-items:center;align-self:center;aspect-ratio:1;border-radius:50%;
+    background:var(--paper);color:var(--blue);font-size:14px;font-weight:600
+  }
+  .review-guide strong {color:var(--blue);font-weight:600}
+  .review-guide p {color:#555;font-size:14px;text-align:center;padding-top:15px;border-top:1px solid var(--line)}
+  .reviews-page .reviews-section {padding-block:0 24px}
+  .reviews-page .reviews-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+  .reviews-page .reviews-grid > article:only-child {max-width:none}
+  .reviews-page .google-review-section {padding-block:0 30px}
+  .reviews-page .google-review-box {background:white;border:1px solid var(--line);padding:22px;justify-content:space-between;flex-direction:row}
+}
+@media(min-width:600px) and (max-width:760px) {
+  .about-page .page-content > .about:first-child {padding-block:22px}
+  .about-page .about-grid:has(.about-slider-main) {gap:12px}
+  .about-page .about-slider-main {aspect-ratio:16/9}
+}
+@media(min-width:600px) {
+  body .why-fix .why-short + p {margin-top:0}
+}
+@media(max-width:599px) {
+  .latest-reviews-grid,.reviews-grid {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Reviews only. The Google link follows the content and stays next to the footer. */
+.reviews-page .review-prompts {display:none}
+@media (max-width:599px), (min-width:1121px) {
+  body > .reviews-page {display:flex;flex-direction:column;flex:1 0 auto}
+  .reviews-page > .google-review-section {margin-block-start:auto;flex:none}
+  .reviews-page > .reviews-hero {padding-bottom:0}
+  .reviews-page:has(.reviews-section[hidden] #reviewsContainer[data-state]) .review-prompts {
+    display:grid;grid-template-columns:1fr 1fr;max-width:800px;
+    align-items:center;flex:1 0 auto;padding-block:clamp(28px,5vh,52px)
+  }
+  .reviews-page .review-prompt {
+    display:flex;align-items:flex-start;gap:15px;color:var(--blue);
+    padding:12px 32px;overflow-wrap:anywhere
+  }
+  .reviews-page .review-prompt + .review-prompt {border-left:1px solid var(--line)}
+  .reviews-page .review-prompt svg {flex:none}
+  .reviews-page .review-prompt h2 {font-size:18px;margin-bottom:6px}
+  .reviews-page .review-prompt p {font-size:15px;line-height:1.6;color:#555}
+  .reviews-page > .reviews-section {
+    margin-top:clamp(25px,4vh,42px);flex:1 0 auto;display:flex;
+    align-items:center;background:white
+  }
+}
+@media (max-width:599px) {
+  .reviews-page:has(.reviews-section[hidden] #reviewsContainer[data-state]) .review-prompts {
+    grid-template-columns:1fr;max-width:365px;padding-block:24px
+  }
+  .reviews-page .review-prompt:first-child {display:none}
+  .reviews-page .review-prompt + .review-prompt {
+    border:0;gap:12px;background:var(--paper);padding:18px;border-radius:14px
+  }
+  .reviews-page .review-prompt h2 {font-size:17px;margin-bottom:4px}
+  .reviews-page .review-prompt p {font-size:14px}
+  .reviews-page > .google-review-section {padding-block:16px}
+  .reviews-page .google-review-box {flex-direction:row;gap:8px 15px}
+  body .reviews-page .google-review-box h2 {font-size:16px}
+  .reviews-page .google-review-box .primary-btn {font-size:14px;min-height:44px;padding:10px 14px;gap:8px}
+}
+
+/* Phone footer. Keep the controls and each destination at least 44px tall. */
+@media (max-width:599px) {
+  .site-end .end-row {padding-top:10px;row-gap:2px}
+  .site-end .end-actions,body:has(.whatsapp-float) .site-end .end-actions {
+    display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0
+  }
+  .site-end .end-actions button {position:relative;font-size:12.5px;gap:7px}
+  .site-end .end-actions button + button::before {
+    content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:1px solid #ffffff40
+  }
+  .site-end .end-actions button::after {width:6px;height:6px;flex:none}
+  .site-end .end-actions [aria-expanded=true] {box-shadow:inset 0 -2px #fff}
+  .site-end :is(#foot-links,#foot-contact) {padding-block:5px;font-size:13px;line-height:1.4}
+  .site-end #foot-links {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0}
+  #foot-links li {grid-column:span 4}
+  #foot-links li:nth-child(-n+2) {grid-column:span 2}
+  #foot-links li:nth-child(3) {grid-column:span 3}
+  #foot-links li:nth-child(4) {grid-column:span 5}
+  #foot-links a {display:flex;width:100%;justify-content:center;text-align:center;overflow-wrap:anywhere}
+  .site-end #foot-contact {grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 10px}
+  #foot-contact .end-office {
+    grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;
+    padding:5px 0 9px;border-bottom:1px solid #ffffff30
+  }
+  #foot-contact .office-hours {margin:0;font-size:12px;line-height:1.45;text-align:right}
+  #foot-contact .office-hours strong {font-weight:600}
+  #foot-contact .contact-item {align-items:center;gap:7px;line-height:1.4}
+  .site-end #foot-contact .icon {width:16px;padding-top:0}
+  #foot-contact .icon svg {width:16px;height:16px}
+  #foot-contact .end-reach .contact-item {position:relative;min-height:44px}
+  #foot-contact .end-reach:last-child .contact-item {justify-content:flex-end}
+  #foot-contact .end-reach .contact-item + .contact-item {border-top:1px solid #ffffff20}
+  #foot-contact .end-reach a {display:flex;align-items:center;min-height:44px}
+  #foot-contact .end-reach a::before {content:"";position:absolute;inset:0}
+  .site-end .end-legal {padding-block:7px calc(7px + env(safe-area-inset-bottom))}
+  body:has(.whatsapp-float) .site-end .end-legal {min-height:calc(58px + env(safe-area-inset-bottom));display:grid;align-content:center}
+}
+@media (max-width:359px) {
+  .site-end :is(#foot-links,#foot-contact),.site-end .end-actions button {font-size:12px}
+  #foot-contact .contact-item {gap:4px}
+  #foot-contact .office-hours {font-size:11px}
+}
+@media (max-width:319px) {
+  .site-end #foot-links {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .site-end #foot-links li:nth-child(n) {grid-column:span 1}
+  .site-end #foot-links li:nth-child(4) {grid-column:1/-1}
+  #foot-contact .end-office {grid-template-columns:1fr;gap:0}
+  #foot-contact .end-office .contact-item {min-height:26px}
+  #foot-contact .office-hours {text-align:left}
+  .site-end #foot-contact {grid-template-columns:minmax(0,1fr) auto;gap:0 4px}
+}
+
+/* Wide laptops and monitors. Size elements in CSS pixels, without page zoom. */
+@media (min-width:1520px) {
+  :root {
+    --wide: min(90%,1664px);
+    --copy:clamp(17px,1.05vw,19px);
+    --small-copy:clamp(15px,.94vw,17px);
+    --space:clamp(52px,3.4vw,64px);
+    --gap:clamp(46px,3.35vw,68px)
+  }
+  body:not(.feedback-page) {font-size:var(--copy);line-height:1.6}
+  body:not(.feedback-page) > :is(.header,.site-end) > .container,
+  .page-content > section > .container,.page-content > .team-layout {width:var(--wide)}
+  .page-content > .team-layout .container {width:100%}
+  .header-flex {padding-block:clamp(15px,1vw,20px)}
+  .header .logo-img {width:clamp(74px,4.8vw,88px);height:clamp(74px,4.8vw,88px)}
+  .header .brand-title {font-size:clamp(25px,1.58vw,29px)}
+  .header .brand span {font-size:clamp(12px,.76vw,14px)}
+  .header nav {font-size:clamp(15px,.97vw,17px);gap:clamp(24px,1.85vw,36px)}
+  body .page-content h1.section-title,body .page-content h1.page-title {
+    font-size:clamp(43px,2.8vw,52px)
+  }
+  body .page-content h2.section-title {font-size:clamp(35px,2.24vw,42px)}
+  body .hero .hero-text h2 {font-size:clamp(56px,3.72vw,70px);line-height:1.1}
+  .hero .hero-text p {font-size:clamp(18px,1.12vw,21px);max-width:56ch}
+  .hero .hero-stats {padding:14px clamp(46px,3.2vw,60px);border-radius:18px}
+  .hero-stats > div {padding-block:clamp(20px,1.38vw,28px)}
+  body .hero .hero-stats h3 {font-size:clamp(33px,2.15vw,40px)}
+  .hero-stats div > span,.page-content .service-list p,.page-content .scope,
+  .page-content :is(.review-card,.latest-review-card),.career-page :is(.role-detail,.jobs-intro p,.job-filter button) {
+    font-size:var(--small-copy)
+  }
+  .page-content :is(.primary-btn,.latest-review-btn,.career-btn,.submit-btn) {
+    font-size:clamp(16px,1vw,18px);min-height:52px;padding:14px 26px
+  }
+  .service-list,.reviews-grid,.latest-reviews-grid {gap:clamp(20px,1.35vw,26px)}
+  .service-list > div,.reviews-grid > article,.latest-reviews-grid > article {padding:clamp(22px,1.54vw,30px)}
+  .service-list svg {width:36px;height:36px}
+  .service-list h4,.role-title {font-size:clamp(19px,1.16vw,22px);line-height:1.35}
+  .service-row .service-text h3 {font-size:clamp(34px,2.1vw,40px)}
+  .service-row .service-text p,.service-scope h4,.about-points li,.career-points li {font-size:var(--copy)}
+  .service-row .service-text p {max-width:60ch}
+  .service-scope li {padding-block:10px}
+  .service-image > img {max-height:clamp(295px,19vw,355px)}
+  .about-image img {max-height:clamp(420px,27vw,500px)}
+  .portrait-slider {max-width:clamp(430px,27vw,510px)}
+  .about-page .page-content > .about:not(:has(.about-grid)) .container,
+  .commitment .container {grid-template-columns:1fr 2.25fr}
+  .about-page .page-content > .about:not(:has(.about-grid)) :is(p,ul),.commitment .commitment-text {max-width:84ch}
+  .page-content .logo-track img {width:clamp(208px,13.4vw,248px);height:clamp(80px,5.25vw,98px)}
+  .page-content .logo-track img[src*="andritz" i] {height:clamp(31px,2.06vw,38px)}
+  .page-content .logo-track {gap:clamp(38px,2.6vw,50px)}
+  .jobs-heading p {max-width:78ch}
+  .career-page .job-list {gap:22px;margin-block:20px 26px}
+  .job-card {padding:clamp(22px,1.55vw,30px)}
+  .job-card svg {width:32px;height:32px}
+  .career-page .job-action {width:min(100%,475px)}
+  .job-action .jobs-image {height:clamp(274px,17vw,330px)}
+  body .career-page .job-benefits h2,body .jobs-intro h2 {font-size:clamp(27px,1.65vw,32px)}
+  .reviews-page:has(.reviews-section[hidden] #reviewsContainer[data-state]) .review-prompts {max-width:1000px}
+  .reviews-page .review-prompt h2 {font-size:22px}
+  .reviews-page .review-prompt p {font-size:var(--copy)}
+  .reviews-page .reviews-grid {grid-template-columns:repeat(auto-fit,minmax(345px,1fr))}
+  .contact-page .contact-layout {grid-template-columns:1.08fr 1fr;gap:clamp(28px,2.1vw,42px)}
+  .contact-page .contact-person-card {
+    display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:22px
+  }
+  .contact-page :is(.contact-address,.contact-person-card),.contact-form-box .form-group > label,
+  .contact-form-box .form-note {font-size:var(--small-copy)}
+  .contact-page .contact-side-info {margin:0;padding:0 0 0 20px;border-top:0;border-left:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+  .contact-page .contact-main h3,.contact-page .contact-address h4 {font-size:21px}
+  .contact-form-box #contactForm {gap:20px}
+  #contactForm :is(input,select,textarea) {font-size:17px;min-height:52px}
+  #contactForm textarea {min-height:150px}
+  .site-end .end-actions button,.site-end .footer-btn,.site-end :is(#foot-contact,#foot-links) {font-size:15px}
+  .site-end .end-name {font-size:22px}
+  .site-end .end-legal {font-size:13px}
+}
+
+/* Larger phones retain the mobile navigation, steps, and compact footer. */
+@media (min-width:414px) and (max-width:480px) {
+  :root {--edge:clamp(20px,5vw,24px);--space:30px}
+  .header .brand-title {font-size:clamp(15px,3.75vw,17px)}
+  .header .brand span {font-size:10px}
+  body .hero .hero-text h2 {font-size:clamp(35px,8.45vw,39px)}
+  .hero .hero-text .primary-btn {width:100%}
+  .hero-grid {gap:20px}
+  .hero-stats {padding:18px 8px;gap:4px}
+  body .hero .hero-stats h3 {font-size:clamp(15px,3.65vw,17px)}
+  .hero-stats div > span {font-size:12px;line-height:1.4;text-wrap:balance}
+  .service-list > div {padding:18px 20px;gap:6px 14px}
+  .service-list p,.service-row .service-text p {font-size:15px;line-height:1.6}
+  .service-list h4 {line-height:1.35}
+  .career-page .role-detail {font-size:13px}
+  .career-page .job-card {padding:16px}
+  .career-page .job-filter button {font-size:14px}
+  .reviews-page:has(.reviews-section[hidden] #reviewsContainer[data-state]) .review-prompts {max-width:390px}
+  .compact .contact-form-box {padding:20px}
+  .compact #contactForm .form-group > label {font-size:14px}
+  .reviews-page .google-review-box {gap:10px 18px}
+  .whatsapp-float {right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}
 }

@@ -60,7 +60,7 @@
 
     <!-- HAMBURGER -->
 
-    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
@@ -112,15 +112,20 @@
           Client Reviews
         </h1>
 
-        <p>
-          We value the experience and feedback of our clients.
-          Read what our clients have to say about their experience
-          with SP Engineering & Consultancy.
-        </p>
+        <p class="review-intro">Share your experience working with SP Engineering.</p>
+        <div class="review-guide">
+          <h2>What made a difference on your project?</h2>
+          <ul>
+            <li><strong>The project</strong><span>Which service did you use, and what did you need?</span></li>
+            <li><strong>Working together</strong><span>How did the team handle questions or changes?</span></li>
+            <li><strong>The result</strong><span>What worked well, and what could we improve?</span></li>
+          </ul>
+          <p>We review each submission before it appears here.</p>
+        </div>
 
-        <a href="#write-review" class="primary-btn">
+        <button id="openReview" type="button" class="primary-btn" aria-haspopup="dialog" aria-controls="write-review">
           Write a Review
-        </a>
+        </button>
 
       </div>
 
@@ -129,11 +134,35 @@
   </section>
 
 
+  <aside class="review-prompts container" aria-label="Ideas for your review">
+    <div class="review-prompt">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="4" y="4" width="16" height="17" rx="3"/>
+        <rect x="8" y="2" width="8" height="4" rx="1.5" fill="white"/>
+        <path d="M8 11h8M8 15h5"/>
+      </svg>
+      <div>
+        <h2>What was your project?</h2>
+        <p>Mention the service you used and what you needed help with.</p>
+      </div>
+    </div>
+    <div class="review-prompt">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M8 18l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H8Z"/>
+        <path d="M8 9h8M8 13h5"/>
+      </svg>
+      <div>
+        <h2>What stood out?</h2>
+        <p>Share one thing we did well or something we could improve.</p>
+      </div>
+    </div>
+  </aside>
+
   <!-- =========================
        REVIEWS
   ========================= -->
 
-  <section class="reviews-section">
+  <section class="reviews-section" hidden>
 
     <div class="container">
 
@@ -142,13 +171,7 @@
       </h2>
 
 
-      <div class="reviews-grid" id="reviewsContainer">
-
-        <p id="reviewsLoading">
-            Loading client reviews...
-        </p>
-
-    </div>
+      <div class="reviews-grid" id="reviewsContainer"></div>
     </div>
   </section>
 
@@ -157,29 +180,14 @@
        WRITE REVIEW
   ========================= -->
 
-  <section class="write-review-section" id="write-review">
-
-    <div class="container">
-
-      <div class="write-review-box">
-
-        <div class="write-review-content">
-
-          <h2 class="section-title">
-            Share Your Experience
-          </h2>
-
-          <p>
-            We would love to hear about your experience with
-            SP Engineering & Consultancy. Your feedback helps us
-            improve our services and serve our clients better.
-          </p>
-
-        </div>
-
-
-        <!-- REVIEW FORM -->
-
+  <dialog id="write-review" aria-labelledby="review-title">
+    <div class="review-sheet">
+      <div class="sheet-bar">
+        <h2 id="review-title">Write a review</h2>
+        <button type="button" id="closeReview" aria-label="Close review form" autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+        </button>
+      </div>
         <form
           id="reviewForm"
           class="review-form"
@@ -345,14 +353,9 @@
             >
                 ★ Leave a Google Review
             </a>
-
-            </div>
-
-      </div>
-
+        </div>
     </div>
-
-  </section>
+  </dialog>
 
 
   <!-- =========================
@@ -366,18 +369,8 @@
       <div class="google-review-box">
 
         <h2>
-          Share Your Experience on Google
+          Prefer Google?
         </h2>
-
-        <p>
-          Would you also like to share your experience
-          with others on Google?
-        </p>
-
-        <!--
-          Replace YOUR_GOOGLE_REVIEW_LINK with
-          your actual Google Business review link.
-        -->
 
         <a
           href="https://g.page/r/CX7jPVkTZWgeEAI/review"
@@ -402,25 +395,17 @@
      FOOTER
 ========================= -->
 
-<footer class="footer reveal-footer">
-  <div class="container footer-grid">
-
-    <!-- Column 1: About -->
-    <div class="footer-about">
-      <h3>SP Engineering Consultancy</h3>
-      <p>
-        SP Engineering Consultancy delivers compliant, efficient, and reliable
-        MEP engineering and statutory liaison solutions. With strong technical
-        expertise and hands-on coordination with authorities, we ensure smooth
-        approvals, reduced client effort, and seamless project execution from
-        planning to final clearance.
-      </p>
+<footer class="site-end">
+  <div class="container">
+    <div class="end-row">
+      <div class="end-name">SP Engineering Consultancy</div>
+      <div class="end-actions">
+        <button type="button" aria-expanded="false" aria-controls="foot-links">Quick links</button>
+        <button type="button" aria-expanded="false" aria-controls="foot-contact">Contact &amp; hours</button>
+      </div>
+      <a href="contact.html" class="footer-btn">Request Consultation</a>
     </div>
-
-    <!-- Column 2: Quick Links -->
-    <div class="footer-links">
-      <h4>Quick Links</h4>
-      <ul>
+    <ul id="foot-links" hidden>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
@@ -429,66 +414,48 @@
         <li><a href="reviews.html">Reviews</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-    </div>
-
-    <!-- Column 3: Contact -->
-    <div class="footer-contact">
-      <h4>Contact</h4>
-
-      <div class="contact-item">
+    <div id="foot-contact" hidden>
+      <div class="end-office">
+        <div class="contact-item">
         <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
         <span class="text">Chennai, India</span>
       </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+919769755009">+91 9769755009</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+919003218716">+91 9003218716</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+918015519144">+91 8015519144</a>
-      </div>
-    </div>
-
-
-    <!-- Column 4: CTA + Hours -->
-    <div class="footer-cta">
-      <h4>Consultation</h4>
-      <p>Discuss your project requirements with our experts.</p>
-      <a href="contact.html" class="footer-btn">Request Consultation</a>
-
-      <div class="office-hours">
+        <div class="office-hours">
         <strong>Office Hours</strong>
         <p>Mon – Sat: 9:30 AM – 6:30 PM</p>
         <p>Sunday: Closed</p>
       </div>
+      </div>
+      <div class="end-reach">
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
+      </div>
+      </div>
+      <div class="end-reach">
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
+      </div>
+      </div>
     </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
+    <div class="end-legal">© <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.</div>
   </div>
 </footer>
 
@@ -574,6 +541,8 @@ document
       form.style.display = "none";
 
       reviewSuccess.style.display = "block";
+      document.getElementById("review-title").textContent = "Review submitted";
+      document.getElementById("openReview").textContent = "View confirmation";
 
       reviewSuccess.scrollIntoView({
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
@@ -599,110 +568,5 @@ document
 
   });
 </script>
-
-<script>
-async function loadReviews() {
-
-  const container = document.getElementById("reviewsContainer");
-
-  try {
-
-    const response = await fetch("/api/reviews");
-
-    const result = await response.json();
-
-    if (!result.success) {
-      throw new Error("Unable to load reviews");
-    }
-
-    if (!result.reviews || result.reviews.length === 0) {
-
-      container.innerHTML = `
-        <p class="reviews-empty">
-          No client reviews have been published yet.
-        </p>
-      `;
-
-      return;
-    }
-
-    container.innerHTML = "";
-
-    result.reviews.forEach(review => {
-
-      const card = document.createElement("article");
-      card.className = "review-card";
-
-      const stars = "★".repeat(review.rating) +
-                    "☆".repeat(5 - review.rating);
-
-      const date = new Date(review.createdAt).toLocaleDateString(
-        "en-IN",
-        {
-          month: "long",
-          year: "numeric"
-        }
-      );
-
-      card.innerHTML = `
-        <div class="review-top">
-
-          <div class="review-stars">
-            ${stars}
-          </div>
-
-          <span class="review-date">
-            ${date}
-          </span>
-
-        </div>
-
-        <p class="review-text">
-          ${escapeHtml(review.feedback)}
-        </p>
-
-        <div class="review-author">
-
-          <strong>
-            ${escapeHtml(review.name)}
-          </strong>
-
-          <span>
-            Client
-          </span>
-
-        </div>
-      `;
-
-      container.appendChild(card);
-
-    });
-
-  } catch (error) {
-
-    console.error("Load reviews error:", error);
-
-    container.innerHTML = `
-      <p class="reviews-empty">
-        Unable to load reviews at the moment.
-      </p>
-    `;
-  }
-}
-
-
-function escapeHtml(value) {
-
-  const div = document.createElement("div");
-
-  div.textContent = value;
-
-  return div.innerHTML;
-}
-
-
-document.addEventListener("DOMContentLoaded", loadReviews);
-</script>
-
 </body>
 </html>

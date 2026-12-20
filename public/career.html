@@ -27,7 +27,7 @@
       </div>
     </a>
         <!-- HAMBURGER -->
-    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
@@ -43,31 +43,82 @@
     </nav>
   </div>
 </header>
-<main class="page-content">
+<main class="page-content careers-main">
 
   <section class="career-page">
     <div class="container">
 
-      <!-- =========================
-           TWO-COLUMN LAYOUT
-           ========================= -->
-      <div class="career-layout">
-
-        <!-- LEFT -->
-        <div class="career-left">
-
-          <div class="career-header">
-            <h1 class="section-title">Careers at SP Engineering Consultancy</h1>
-            <p>
-              We believe in building strong engineering professionals by providing
-              hands-on exposure to real-world projects and a collaborative, growth-oriented environment across
-              engineering and digital domains.
-            </p>
-          </div>
-
-          <div class="career-section">
-            <h3>Why Work With Us</h3>
-            <ul class="career-points">
+      <div class="jobs-heading">
+        <div>
+          <h1 class="section-title">Careers at SP Engineering Consultancy</h1>
+          <p>Work on building systems and digital projects alongside experienced engineers and designers.</p>
+        </div>
+      </div>
+      <div class="jobs-intro">
+        <h2>Current opportunities</h2>
+        <p>Select a role to apply.</p>
+      </div>
+      <div class="job-filter" role="group" aria-label="Choose a field" hidden>
+        <button type="button" data-field="engineering" aria-pressed="true">Engineering</button>
+        <button type="button" data-field="digital" aria-pressed="false">Digital</button>
+        <button type="button" data-field="internship" aria-pressed="false">Internships</button>
+      </div>
+      <ul class="job-list">
+          <li data-category="engineering">
+            <button type="button" class="job-card" data-position="Electrical Engineer – HT / LT Systems" aria-label="Apply for Electrical Engineer, HT / LT systems" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
+              <span class="role-title">Electrical Engineer</span>
+              <span class="role-detail">HT / LT systems</span>
+            </button>
+          </li>
+          <li data-category="engineering">
+            <button type="button" class="job-card" data-position="Mechanical Engineer – HVAC &amp; Fire Fighting Systems" aria-label="Apply for Mechanical Engineer, HVAC &amp; fire fighting" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h12a3 3 0 1 0-3-3M3 13h16a2 2 0 1 0-2-2M5 17h8a2 2 0 1 1-2 2"/></svg>
+              <span class="role-title">Mechanical Engineer</span>
+              <span class="role-detail">HVAC &amp; fire fighting</span>
+            </button>
+          </li>
+          <li data-category="engineering">
+            <button type="button" class="job-card" data-position="Plumbing &amp; Public Health Engineer (PHE)" aria-label="Apply for Plumbing Engineer, Public health engineering (PHE)" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12ZM8 14q0 3 3 4"/></svg>
+              <span class="role-title">Plumbing Engineer</span>
+              <span class="role-detail">Public health engineering (PHE)</span>
+            </button>
+          </li>
+          <li data-category="engineering">
+            <button type="button" class="job-card" data-position="Site Supervisor / Site Engineer" aria-label="Apply for Site Supervisor, Site engineer" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 21V8h6v13M10 21V3h9v18M14 7h1m-1 4h1m-1 4h1M7 12v1m0 3v1"/></svg>
+              <span class="role-title">Site Supervisor</span>
+              <span class="role-detail">Site engineer</span>
+            </button>
+          </li>
+          <li data-category="digital">
+            <button type="button" class="job-card" data-position="Web Developer – Frontend / Full Stack" aria-label="Apply for Web Developer, Frontend / full stack" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
+              <span class="role-title">Web Developer</span>
+              <span class="role-detail">Frontend / full stack</span>
+            </button>
+          </li>
+          <li data-category="digital">
+            <button type="button" class="job-card" data-position="UI / UX Designer" aria-label="Apply for UI / UX Designer, Web &amp; interface design" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 16 4-7 7-4zM12 12l8 8M8 19l-2 3M19 8l3-2"/></svg>
+              <span class="role-title">UI / UX Designer</span>
+              <span class="role-detail">Web &amp; interface design</span>
+            </button>
+          </li>
+          <li data-category="internship">
+            <button type="button" class="job-card" data-position="Engineering &amp; Digital Solutions" aria-label="Apply for Internships, Engineering &amp; digital solutions" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/></svg>
+              <span class="role-title">Internships</span>
+              <span class="role-detail">Engineering &amp; digital solutions</span>
+            </button>
+          </li>
+      </ul>
+      <div class="job-more">
+        <div class="scope job-benefits">
+          <h2>Why Work With Us</h2>
+          <button class="scope-toggle" type="button" aria-controls="career-benefits" aria-expanded="false" hidden>Why Work With Us</button>
+          <ul class="career-points" id="career-benefits">
               <li class="detail-row">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h20v3H2zM4 17v-2a8 8 0 0 1 6-8M20 17v-2a8 8 0 0 0-6-8M10 12V5h4v7"/></svg>
               <span>Exposure to live residential, commercial, and industrial projects</span>
@@ -85,59 +136,13 @@
               <span>Guidance from experienced engineers and consultants</span>
             </li>
             </ul>
-          </div>
-
-          <div class="career-section">
-            <h3>Current Opportunities</h3>
-            <ul class="career-roles">
-              <li class="detail-row">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
-              <span>Electrical Engineer – HT / LT Systems</span>
-            </li>
-              <li class="detail-row">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h12a3 3 0 1 0-3-3M3 13h16a2 2 0 1 0-2-2M5 17h8a2 2 0 1 1-2 2"/></svg>
-              <span>Mechanical Engineer – HVAC & Fire Fighting Systems</span>
-            </li>
-              <li class="detail-row">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12ZM8 14q0 3 3 4"/></svg>
-              <span>Plumbing & Public Health Engineer (PHE)</span>
-            </li>
-              <li class="detail-row">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 21V8h6v13M10 21V3h9v18M14 7h1m-1 4h1m-1 4h1M7 12v1m0 3v1"/></svg>
-              <span>Site Supervisor / Site Engineer</span>
-            </li>
-              <li class="detail-row">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
-              <span>Web Developer – Frontend / Full Stack</span>
-            </li>
-              <li class="detail-row">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 16 4-7 7-4zM12 12l8 8M8 19l-2 3M19 8l3-2"/></svg>
-              <span>UI / UX Designer</span>
-            </li>
-              <li class="detail-row">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/></svg>
-              <span>Internship Opportunities – Engineering & Digital Solutions</span>
-            </li>
-            </ul>
-          </div>
-
         </div>
-
-        <!-- RIGHT -->
-        <div class="career-right">
-          <img src="image/IMG_3726.png" alt="Career Logo" class="career-logo">
+        <div class="job-action">
+          <img src="image/IMG_3726.png" alt="" class="jobs-image">
+          <p class="application-tip" data-tip="digital" hidden>In your message, you can describe a website or interface you built and the part you worked on.</p>
+          <p class="application-tip" data-tip="internship" hidden>In your message, you can mention your preferred field and the dates you’re available.</p>
+          <button type="button" class="career-btn" onclick="openApplicationForm()">Apply for Job / Internship</button>
         </div>
-
-      </div>
-
-      <!-- =========================
-           FULL-WIDTH CTA (FIXED)
-           ========================= -->
-      <div class="career-cta full-width-cta">
-        <p>Interested in joining our team?</p>
-        <button class="career-btn" onclick="openApplicationForm()">
-          Apply for Job / Internship
-        </button>
       </div>
     </div>
   </section>
@@ -145,25 +150,17 @@
 </main>
 
 
-<footer class="footer reveal-footer">
-  <div class="container footer-grid">
-
-    <!-- Column 1: About -->
-    <div class="footer-about">
-      <h3>SP Engineering Consultancy</h3>
-      <p>
-        SP Engineering Consultancy delivers compliant, efficient, and reliable
-        MEP engineering and statutory liaison solutions. With strong technical
-        expertise and hands-on coordination with authorities, we ensure smooth
-        approvals, reduced client effort, and seamless project execution from
-        planning to final clearance.
-      </p>
+<footer class="site-end">
+  <div class="container">
+    <div class="end-row">
+      <div class="end-name">SP Engineering Consultancy</div>
+      <div class="end-actions">
+        <button type="button" aria-expanded="false" aria-controls="foot-links">Quick links</button>
+        <button type="button" aria-expanded="false" aria-controls="foot-contact">Contact &amp; hours</button>
+      </div>
+      <a href="contact.html" class="footer-btn">Request Consultation</a>
     </div>
-
-    <!-- Column 2: Quick Links -->
-    <div class="footer-links">
-      <h4>Quick Links</h4>
-      <ul>
+    <ul id="foot-links" hidden>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
@@ -172,66 +169,48 @@
         <li><a href="reviews.html">Reviews</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-    </div>
-
-    <!-- Column 3: Contact -->
-    <div class="footer-contact">
-      <h4>Contact</h4>
-
-      <div class="contact-item">
+    <div id="foot-contact" hidden>
+      <div class="end-office">
+        <div class="contact-item">
         <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
         <span class="text">Chennai, India</span>
       </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
-        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+919769755009">+91 9769755009</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+919003218716">+91 9003218716</a>
-      </div>
-
-      <div class="contact-item">
-        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
-        <a class="text" href="tel:+918015519144">+91 8015519144</a>
-      </div>
-    </div>
-
-
-    <!-- Column 4: CTA + Hours -->
-    <div class="footer-cta">
-      <h4>Consultation</h4>
-      <p>Discuss your project requirements with our experts.</p>
-      <a href="contact.html" class="footer-btn">Request Consultation</a>
-
-      <div class="office-hours">
+        <div class="office-hours">
         <strong>Office Hours</strong>
         <p>Mon – Sat: 9:30 AM – 6:30 PM</p>
         <p>Sunday: Closed</p>
       </div>
+      </div>
+      <div class="end-reach">
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
+      </div>
+      </div>
+      <div class="end-reach">
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
+      </div>
+        <div class="contact-item">
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
+      </div>
+      </div>
     </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
+    <div class="end-legal">© <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.</div>
   </div>
 </footer>
 

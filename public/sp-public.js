@@ -21,6 +21,7 @@
       menu.classList.toggle('active', open);
       toggle.classList.toggle('active', open);
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label',open ? 'Close menu' : 'Open menu');
     }
     toggle.addEventListener('click', () => openMenu(!menu.classList.contains('active')));
     document.addEventListener('click', e => {
@@ -36,6 +37,312 @@
       }
     });
     matchMedia('(max-width:1120px)').addEventListener('change', () => openMenu(false));
+  }
+
+  // Collapse the service lists only on phones. Keep each phone choice on resize.
+  const scopes = all('.service-scope');
+  if (scopes.length) {
+    const phone = matchMedia('(max-width:599px)');
+    scopes.forEach(scope => {
+      const heading = one('h4',scope);
+      const button = one('button',scope);
+      const list = one('ul',scope);
+      function updateScope() {
+        heading.hidden = phone.matches;
+        button.hidden = !phone.matches;
+        list.hidden = phone.matches && button.getAttribute('aria-expanded') !== 'true';
+      }
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', String(list.hidden));
+        updateScope();
+      });
+      phone.addEventListener('change',updateScope);
+      updateScope();
+    });
+  }
+
+  const footer = one('.site-end');
+  if (footer) {
+    const toggles = all('.end-actions button',footer);
+    // Use short email labels on phones. Keep the original addresses and links.
+    const labels = {md:'Director', bd:'Business', design:'Design'};
+    const emails = all('#foot-contact a[href^="mailto:"]',footer);
+    if (emails.length) {
+      const mobile = matchMedia('(max-width:599px)');
+      const items = emails.map(link => {
+        const address = link.textContent.trim();
+        return {link,address,label:labels[address.split('@')[0]]};
+      });
+      function updateEmailLabels() {
+        items.forEach(({link,address,label}) => {
+          if (!label) return;
+          link.textContent = mobile.matches ? label : address;
+          if (mobile.matches) {
+            link.title = address;
+            link.setAttribute('aria-label', 'Email '+label+', '+address);
+          } else {
+            link.removeAttribute('title');
+            link.removeAttribute('aria-label');
+          }
+        });
+      }
+      mobile.addEventListener('change',updateEmailLabels);
+      updateEmailLabels();
+    }
+    function showPanel(selected) {
+      toggles.forEach(button => {
+        const open = button === selected;
+        button.setAttribute('aria-expanded',String(open));
+        one('#'+button.getAttribute('aria-controls'),footer).hidden = !open;
+      });
+    }
+    toggles.forEach(button => button.addEventListener('click', event => {
+      const opening = button.getAttribute('aria-expanded') !== 'true';
+      showPanel(opening ? button : null);
+      if (opening && event?.isTrusted && matchMedia('(max-width:599px)').matches) {
+        const rect = footer.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight && rect.height <= window.innerHeight) {
+          footer.scrollIntoView({block:'end',behavior:reduced.matches?'instant':'smooth'});
+        }
+      }
+    }));
+    footer.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const current = toggles.find(button => button.getAttribute('aria-expanded') === 'true');
+      if (current) { showPanel(null); current.focus(); }
+    });
+  }
+
+  // Only the public, approved feed can make either testimonial section visible.
+  const feed = one('#latestReviewsContainer') || one('#reviewsContainer');
+  if (feed) {
+    const home = feed.id === 'latestReviewsContainer';
+    const section = feed.closest('section');
+    const intro = one('.review-intro');
+    let running = false, queued = false, last = '';
+    function part(tag, className, value) {
+      const element = document.createElement(tag);
+      element.className = className;
+      if (value !== undefined) element.textContent = value;
+      return element;
+    }
+    function reviewCard(review) {
+      const prefix = home ? 'latest-review-' : 'review-';
+      const card = part('article',prefix+'card');
+      const rating = Number(review.rating);
+      const stars = part('div',prefix+'stars','★'.repeat(rating)+'☆'.repeat(5-rating));
+      stars.setAttribute('aria-label',rating+' out of 5 stars');
+      const date = part('span',prefix+'date',new Date(review.createdAt).toLocaleDateString(
+        'en-IN',{month:home?'short':'long',year:'numeric'}));
+      const text = part('p',prefix+'text',review.feedback);
+      if (home) {
+        card.append(stars,text,part('p',prefix+'author','— '+review.name),date);
+      } else {
+        const top = part('div','review-top');
+        const author = part('div','review-author');
+        top.append(stars,date);
+        author.append(part('strong','',review.name),part('span','','Client'));
+        card.append(top,text,author);
+      }
+      return card;
+    }
+    async function refreshReviews() {
+      if (document.hidden) return;
+      if (running) { queued = true; return; }
+      running = true;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(),15000);
+      try {
+        const response = await fetch('/api/reviews',{cache:'no-store',signal:controller.signal});
+        const result = await response.json();
+        if (!response.ok || !result.success || !Array.isArray(result.reviews)) throw Error('Reviews unavailable');
+        const approved = result.reviews.filter(r => r && (!r.status || r.status === 'approved') &&
+          typeof r.feedback === 'string' && r.feedback.trim() && Number.isInteger(+r.rating) &&
+          +r.rating >= 1 && +r.rating <= 5).sort((a,b) => new Date(b.createdAt)-new Date(a.createdAt));
+        const visible = home ? approved.slice(0,5) : approved;
+        const key = JSON.stringify(visible);
+        if (key !== last) {
+          feed.replaceChildren(...visible.map(reviewCard));
+          section.hidden = !visible.length;
+          if (intro) intro.textContent = visible.length ?
+            'Read about our clients’ projects or share your own experience.' :
+            'Share your experience working with SP Engineering.';
+          last = key;
+        }
+        feed.dataset.state = 'ready';
+      } catch (error) {
+        // A temporary failure should not flash an empty panel or erase a previously loaded list.
+        feed.dataset.state = 'unavailable';
+      } finally {
+        clearTimeout(timer);
+        running = false;
+        if (queued) { queued = false; refreshReviews(); }
+      }
+    }
+    refreshReviews();
+    document.addEventListener('visibilitychange', refreshReviews);
+    window.addEventListener('pageshow', event => { if (event.persisted) refreshReviews(); });
+    setInterval(refreshReviews,60000);
+  }
+
+  // Preserve the review draft when the sheet closes. Only submit from the form itself.
+  const sheet = one('#write-review');
+  const openReview = one('#openReview');
+  if (sheet && openReview) {
+    const closeReview = one('#closeReview');
+    function showReview() {
+      if (sheet.open) return;
+      sheet.showModal();
+      sheet.scrollTop = 0;
+      closeReview.focus({preventScroll:true});
+    }
+    openReview.addEventListener('click',showReview);
+    closeReview.addEventListener('click',() => sheet.close());
+    sheet.addEventListener('click',e => {
+      if (e.target !== sheet) return;
+      const r = sheet.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+    });
+    sheet.addEventListener('close',() => {
+      openReview.focus({preventScroll:true});
+      if (location.hash === '#write-review') history.replaceState(history.state,'',location.pathname+location.search);
+    });
+    function checkLink() {
+      if (location.hash === '#write-review') showReview();
+    }
+    window.addEventListener('hashchange',checkLink);
+    checkLink();
+  }
+
+  const jobFilter = one('.job-filter');
+  if (jobFilter) {
+    const options = all('button',jobFilter);
+    const roles = all('.job-list li');
+    const application = one('#applicationForm');
+    const benefits = one('.job-benefits');
+    const heading = one('h2',benefits);
+    const toggle = one('button',benefits);
+    const list = one('ul',benefits);
+    const tips = all('[data-tip]');
+    const narrow = matchMedia('(max-width: 599px)');
+    let current;
+    const expanded = {engineering:false, digital:true, internship:true};
+    function layoutBenefits() {
+      heading.hidden = narrow.matches;
+      toggle.hidden = !narrow.matches;
+      toggle.setAttribute('aria-expanded', String(!narrow.matches || expanded[current]));
+      list.hidden = narrow.matches && !expanded[current];
+      tips.forEach(tip => { tip.hidden = !narrow.matches || tip.dataset.tip !== current; });
+    }
+    toggle.addEventListener('click', () => {
+      expanded[current] = !expanded[current];
+      layoutBenefits();
+    });
+    narrow.addEventListener('change',layoutBenefits);
+    function selectField(field) {
+      current = field;
+      layoutBenefits();
+      options.forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.field === field)));
+      roles.forEach(role => { role.hidden = role.dataset.category !== field; });
+    }
+    options.forEach(btn => btn.addEventListener('click',() => selectField(btn.dataset.field)));
+    roles.forEach(role => {
+      const card = one('.job-card',role);
+      card.addEventListener('click',() => {
+        application.elements.namedItem('type').value = role.dataset.category === 'internship' ? 'Internship' : 'Job';
+        application.elements.namedItem('position').value = card.dataset.position;
+        card.focus({preventScroll:true});
+        window.openApplicationForm();
+      });
+    });
+    selectField('engineering');
+    jobFilter.hidden = false;
+  }
+
+  // The same form and values survive step changes, rotation and tablet split view.
+  const inquiry = one('#contactForm');
+  if (inquiry && one('.contact-switch')) {
+    const small = matchMedia('(max-width:599px)');
+    const page = one('.contact-page');
+    const choices = one('.contact-switch');
+    const buttons = all('button', choices);
+    const info = one('#office-panel');
+    const box = one('#inquiry-panel');
+    const stage = one('.stage',box);
+    const title = one('h3',stage);
+    const next = one('#continue-inquiry');
+    const back = one('#edit-inquiry');
+    const send = one('[type="submit"]',inquiry);
+    const groups = all('.form-group',inquiry);
+    const fields = groups.map(group => one('input,select,textarea',group));
+    const initial = new Set(['name','email','phone']);
+    let office = false, second = false;
+    function renderInquiry() {
+      const mobile = small.matches;
+      page.classList.toggle('compact',mobile);
+      choices.hidden = stage.hidden = !mobile;
+      info.hidden = mobile && !office;
+      box.hidden = mobile && office;
+      buttons[0].setAttribute('aria-pressed',String(!office));
+      buttons[1].setAttribute('aria-pressed',String(office));
+      title.textContent = second ? 'Project details' : 'Your details';
+      one('span',stage).textContent = second ? '2 of 2' : '1 of 2';
+      stage.classList.toggle('second',second);
+      groups.forEach((group,i) => { group.hidden = mobile && initial.has(fields[i].name) === second; });
+      next.hidden = !mobile || second;
+      back.hidden = !mobile || !second;
+      send.hidden = mobile && !second;
+      // Step one handles Enter before the browser validates the hidden project fields.
+      inquiry.noValidate = mobile && !second;
+    }
+    function advance() {
+      for (const field of fields) {
+        if (initial.has(field.name) && !field.reportValidity()) return;
+      }
+      second = true;
+      renderInquiry();
+      title.focus({preventScroll:true});
+      box.scrollIntoView({block:'nearest'});
+    }
+    buttons.forEach((button,i) => button.addEventListener('click', () => {
+      if (send.disabled) return;
+      office = i === 1;
+      renderInquiry();
+    }));
+    next.addEventListener('click',advance);
+    back.addEventListener('click', () => {
+      if (send.disabled) return;
+      second = false;
+      renderInquiry();
+      title.focus({preventScroll:true});
+      box.scrollIntoView({block:'nearest'});
+    });
+    inquiry.addEventListener('submit', e => {
+      if (!small.matches || second) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      advance();
+    },true);
+    inquiry.addEventListener('invalid',e => {
+      if (small.matches && initial.has(e.target.name) && second) {
+        second = false;
+        office = false;
+        renderInquiry();
+      }
+    },true);
+    inquiry.addEventListener('reset', () => {
+      second = false;
+      office = false;
+      renderInquiry();
+    });
+    small.addEventListener('change', () => {
+      if (small.matches && box.contains(document.activeElement)) {
+        office = false;
+        if (fields.includes(document.activeElement)) second = !initial.has(document.activeElement.name);
+      }
+      renderInquiry();
+    });
+    renderInquiry();
   }
 
   // Isometric construction lines drawn at the edge of the statistics panel.
@@ -279,7 +586,8 @@
         dialog.firstElementChild.scrollTop = 0;
         one('button',dialog).focus({preventScroll:true});
       } else if (previous) {
-        previous.focus({preventScroll:true});
+        const returnTo = previous.offsetWidth ? previous : one('#continue-inquiry');
+        if (returnTo) returnTo.focus({preventScroll:true});
         previous = null;
         const form = one('form',dialog);
         if (form) { form.reset(); one('.form-error',form).textContent = ''; }
@@ -306,5 +614,5 @@
       observer.unobserve(entry.target);
     }
   }));
-  all('.hero-text,.service-list > div,.service-text,.about-text,.contact-person-card,.footer-grid').forEach(el => observer.observe(el));
+  all('.hero-text,.service-list > div,.service-text,.about-text,.contact-person-card').forEach(el => observer.observe(el));
 })();
