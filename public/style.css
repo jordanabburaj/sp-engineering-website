@@ -3708,3 +3708,8 @@ nav a.active-page {
 
   margin-top: 15px;
 }
+/* ANDRITZ logo size adjustment */
+.logo-track img[src*="andritz" i] {
+  height: 23px;
+  width: auto;
+}
