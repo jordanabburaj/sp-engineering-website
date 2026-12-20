@@ -61,99 +61,93 @@
     panel.insertAdjacentHTML('beforeend', '<svg class="drawing" aria-hidden="true" viewBox="0 0 290 320" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="white"><path opacity=".55" stroke-width=".7" d="'+fine+'"/><path class="trace" pathLength="1" d="'+outline+'"/></svg>');
   }
 
-  const glyphs = {
-    Previous:'M15 5l-7 7 7 7', Next:'M9 5l7 7-7 7',
-    Pause:'M9 6v12M15 6v12', Play:'M7 5l11 7-11 7z'
-  };
-  function controls(root, label, step, change) {
-    const bar = document.createElement('div');
-    bar.className = 'media-tools';
-    bar.setAttribute('role','group');
-    bar.setAttribute('aria-label',label);
-    root.append(bar);
-    function icon(button, action) {
-      button.setAttribute('aria-label',action+' — '+label);
-      button.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[action]+'"/></svg>';
-    }
-    function add(action, handler) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      icon(button,action);
-      button.onclick = handler;
-      bar.append(button);
-      return button;
-    }
-    let paused = reduced.matches, visible = false, hover = false;
-    const update = () => change(visible && !document.hidden && !paused && !hover);
-    add('Previous', () => step(-1));
-    const play = add(paused ? 'Play' : 'Pause', () => pause(!paused));
-    add('Next', () => step(1));
-    function pause(value) {
-      paused = value;
-      if (!paused) hover = false;
-      icon(play,paused ? 'Play' : 'Pause');
-      update();
-    }
-    root.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'mouse') { hover = true; update(); }
-    });
-    root.addEventListener('pointerleave', () => { hover = false; update(); });
-    bar.addEventListener('keydown', e => {
-      if (['ArrowLeft','ArrowRight'].includes(e.key)) {
-        e.preventDefault();
-        step(e.key === 'ArrowLeft' ? -1 : 1);
-      }
-    });
-    document.addEventListener('visibilitychange',update);
-    reduced.addEventListener('change', () => pause(reduced.matches));
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    }).observe(root);
-    return bar;
-  }
-  function swipe(root, drag, end) {
-    let start;
-    root.addEventListener('dragstart', e => e.preventDefault());
-    root.addEventListener('pointerdown', e => {
-      if (e.button || !e.isPrimary || e.target.closest('.media-tools')) return;
-      root.setPointerCapture(e.pointerId);
-      start = e;
-    });
-    root.addEventListener('pointermove', e => {
-      if (start?.pointerId === e.pointerId) drag(e.clientX-start.clientX);
-    });
-    root.addEventListener('pointerup', e => {
-      if (start?.pointerId === e.pointerId) {
-        end(e.clientX-start.clientX);
-        start = null;
-      }
-    });
-    root.addEventListener('pointercancel', () => { start = null; end(0); });
-  }
+  // Photo galleries only. Keep the images unobstructed and preserve their crossfade.
   all('.slider,.service-slider').forEach(root => {
     const items = all('img',root);
     if (items.length < 2) return;
-    let index = 0, timer;
-    const counter = document.createElement('output');
-    counter.setAttribute('aria-live','off');
+    const heading = root.closest('.service-row')?.querySelector('h3');
+    const label = heading?.textContent.trim() || (root.matches('.portrait-slider') ? 'Team photos' : 'Project photos');
+    root.tabIndex = 0;
+    root.setAttribute('role','region');
+    root.setAttribute('aria-roledescription','carousel');
+    root.setAttribute('aria-label',label+'. Swipe or use the left and right arrows. Space pauses or resumes.');
+    root.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight Space');
+    root.style.cursor = 'grab';
+    root.style.webkitTouchCallout = 'none';
+    items.forEach(img => { img.draggable = false; });
+    let index = 0, timer, visible = false, hover = false, start = null;
+    let paused = reduced.matches;
+
+    function schedule() {
+      clearTimeout(timer);
+      if (visible && !document.hidden && !paused && !hover && !start) {
+        timer = setTimeout(() => move(1),4000);
+      }
+    }
     function move(delta) {
       index = (index+delta+items.length)%items.length;
       items.forEach((img,i) => {
         img.classList.toggle('active',i === index);
         img.setAttribute('aria-hidden',String(i !== index));
       });
-      counter.textContent = (index+1)+' / '+items.length;
-      if (timer) schedule(true);
+      schedule();
     }
-    function schedule(run) {
-      clearTimeout(timer);
-      timer = run ? setTimeout(() => move(1),4000) : null;
+    root.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') { hover = true; schedule(); }
+    });
+    root.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse') { hover = false; schedule(); }
+    });
+    root.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || start) return;
+      root.setPointerCapture(e.pointerId);
+      start = {id:e.pointerId, x:e.clientX, y:e.clientY};
+      root.style.cursor = 'grabbing';
+      schedule();
+    });
+    function release(e) {
+      if (!start || start.id !== e.pointerId) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      root.style.cursor = 'grab';
+      if (e.pointerType === 'mouse') hover = root.matches(':hover');
+      if (e.type === 'pointerup' && Math.abs(dx) >= 32 && Math.abs(dx) > Math.abs(dy)) {
+        move(dx < 0 ? 1 : -1);
+      } else schedule();
     }
-    const heading = root.closest('.service-row')?.querySelector('h3');
-    const label = heading?.textContent.trim() || (root.matches('.portrait-slider') ? 'Team photos' : 'Project photos');
-    controls(root,label,move,schedule).prepend(counter);
-    swipe(root,()=>{},dx => { if (Math.abs(dx)>35) move(dx<0 ? 1 : -1); });
+    for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+      root.addEventListener(type,release);
+    }
+
+    // One slide per horizontal trackpad gesture, without taking over vertical scrolling.
+    let distance = 0, advanced = false, lastWheel = -Infinity;
+    root.addEventListener('wheel', e => {
+      if (start || e.ctrlKey || Math.abs(e.deltaX) <= 1.5 * Math.abs(e.deltaY)) return;
+      if (e.cancelable) e.preventDefault();
+      if (e.timeStamp - lastWheel > 220) { distance = 0; advanced = false; }
+      lastWheel = e.timeStamp;
+      distance += e.deltaX * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? root.clientWidth : 1);
+      if (!advanced && Math.abs(distance) >= 42) {
+        advanced = true;
+        move(distance > 0 ? 1 : -1);
+      }
+    },{passive:false});
+    root.addEventListener('keydown', e => {
+      if (start || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') move(e.key === 'ArrowLeft' ? -1 : 1);
+      else if (e.key === ' ') {
+        if (!e.repeat) paused = !paused;
+        schedule();
+      } else return;
+      e.preventDefault();
+    });
+    document.addEventListener('visibilitychange',schedule);
+    reduced.addEventListener('change', () => { paused = reduced.matches; schedule(); });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(root);
     move(0);
   });
 
