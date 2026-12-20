@@ -8,34 +8,36 @@
   <meta name="robots" content="index, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+
   <link rel="icon" type="image/x-icon" href="/image/favicon.ico">
   <link rel="shortcut icon" href="/image/favicon.ico">
 
+  <link rel="stylesheet" href="sp-public.css">
+  <script defer src="sp-public.js"></script>
 </head>
 <body>
 
 <header class="header">
   <div class="container header-flex">
     <a href="index.html" class="brand">
-      <img src="image/logo.png" class="logo-img">
+      <img src="image/logo.png" class="logo-img" alt="">
       <div>
         <div class="brand-title">SP Engineering & Consultancy</div>
         <span>A COMPLETE MEP SOLUTIONS</span>
       </div>
     </a>
         <!-- HAMBURGER -->
-    <div class="hamburger" id="hamburger">      
+    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
-    </div>
+    </button>
     <nav id="navMenu">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="services.html">Services</a>
       <a href="digital-solutions.html">Digital Solutions</a>
-      <a href="career.html">Career</a>
+      <a href="career.html" aria-current="page">Career</a>
       <a href="reviews.html">Reviews</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -66,23 +68,56 @@
           <div class="career-section">
             <h3>Why Work With Us</h3>
             <ul class="career-points">
-              <li>✔ Exposure to live residential, commercial, and industrial projects</li>
-              <li>✔ Professional and learning-focused work culture</li>
-              <li>✔ Hands-on experience in site and design coordination</li>
-              <li>✔ Guidance from experienced engineers and consultants</li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h20v3H2zM4 17v-2a8 8 0 0 1 6-8M20 17v-2a8 8 0 0 0-6-8M10 12V5h4v7"/></svg>
+              <span>Exposure to live residential, commercial, and industrial projects</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+              <span>Professional and learning-focused work culture</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 21v-2q0-4 7-4t7 4v2M16 5a3.5 3.5 0 0 1 0 7M17 15q5 0 5 5"/></svg>
+              <span>Hands-on experience in site and design coordination</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              <span>Guidance from experienced engineers and consultants</span>
+            </li>
             </ul>
           </div>
 
           <div class="career-section">
             <h3>Current Opportunities</h3>
             <ul class="career-roles">
-              <li>✔ Electrical Engineer – HT / LT Systems</li>
-              <li>✔ Mechanical Engineer – HVAC & Fire Fighting Systems</li>
-              <li>✔ Plumbing & Public Health Engineer (PHE)</li>
-              <li>✔ Site Supervisor / Site Engineer</li>
-              <li>✔ Web Developer – Frontend / Full Stack</li>
-              <li>✔ UI / UX Designer</li>
-              <li>✔ Internship Opportunities – Engineering & Digital Solutions</li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
+              <span>Electrical Engineer – HT / LT Systems</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h12a3 3 0 1 0-3-3M3 13h16a2 2 0 1 0-2-2M5 17h8a2 2 0 1 1-2 2"/></svg>
+              <span>Mechanical Engineer – HVAC & Fire Fighting Systems</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12ZM8 14q0 3 3 4"/></svg>
+              <span>Plumbing & Public Health Engineer (PHE)</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 21V8h6v13M10 21V3h9v18M14 7h1m-1 4h1m-1 4h1M7 12v1m0 3v1"/></svg>
+              <span>Site Supervisor / Site Engineer</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
+              <span>Web Developer – Frontend / Full Stack</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 16 4-7 7-4zM12 12l8 8M8 19l-2 3M19 8l3-2"/></svg>
+              <span>UI / UX Designer</span>
+            </li>
+              <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/></svg>
+              <span>Internship Opportunities – Engineering & Digital Solutions</span>
+            </li>
             </ul>
           </div>
 
@@ -134,6 +169,7 @@
         <li><a href="services.html">Services</a></li>
         <li><a href="digital-solutions.html">Digital Solutions</a></li>
         <li><a href="career.html">Career</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -143,40 +179,41 @@
       <h4>Contact</h4>
 
       <div class="contact-item">
-        <span class="icon">📍</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
         <span class="text">Chennai, India</span>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">md@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">bd@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">design@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9769755009</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9003218716</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 8015519144</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
       </div>
     </div>
+
 
     <!-- Column 4: CTA + Hours -->
     <div class="footer-cta">
@@ -194,23 +231,11 @@
   </div>
 
   <div class="footer-bottom">
-    © 2025 SP Engineering Consultancy. All rights reserved.
+    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
   </div>
 </footer>
 
-<script>
-  const footer = document.querySelector('.reveal-footer');
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        footer.classList.add('active');
-      }
-    });
-  }, { threshold: 0.2 });
-
-  observer.observe(footer);
-</script>
 
 
 
@@ -220,7 +245,7 @@
   <div class="application-box">
 
     <!-- Close Button -->
-    <button type="button" class="close-btn" onclick="closeApplicationForm()">×</button>
+    <button type="button" class="close-btn" aria-label="Close application" onclick="closeApplicationForm()">×</button>
 
     <h3>Job / Internship Application</h3>
     <p>Please fill in the details below. All fields marked * are mandatory.</p>
@@ -295,7 +320,7 @@
           <!-- Remove file button (hidden by default) -->
           <button
             type="button"
-            id="removeFileBtn"
+            id="removeFileBtn" aria-label="Remove resume"
             class="remove-file-btn"
             onclick="removeResume()"
           >
@@ -315,7 +340,8 @@
         Submit Application
       </button>
 
-    </form>
+      <p role="alert" class="form-error"></p>
+        </form>
   </div>
 </div>
 
@@ -421,42 +447,40 @@ function closeSuccessModal() {
 document.getElementById("applicationForm").addEventListener("submit", async function (e) {
   e.preventDefault();
 
-  const formData = new FormData(this);
+  const button = this.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Submitting...';
+  this.querySelector('[role="alert"]').textContent = '';
+  try {
+    const formData = new FormData(this);
 
-  const response = await fetch("/apply", {
-    method: "POST",
-    body: formData
-  });
+    const response = await fetch("/apply", {
+      method: "POST",
+      body: formData
+    });
 
-  const result = await response.json();
+    const result = await response.json();
 
-  if (result.success) {
-    closeApplicationForm(); // close application modal
-    showSuccessModal(
-      "Application Submitted",
-      "Thank you for applying. Our team will review your application and contact you shortly."
-    );
-    this.reset();
-  } else {
-    alert("Submission failed. Please try again later.");
+    if (response.ok && result.success) {
+      closeApplicationForm(); // close application modal
+      showSuccessModal(
+        "Application Submitted",
+        "Thank you for applying. Our team will review your application and contact you shortly."
+      );
+      this.reset();
+    } else {
+      throw new Error();
+    }
+  } catch {
+    this.querySelector('[role="alert"]').textContent = "Submission failed. Please try again later.";
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
   }
 });
 </script>
-<script>
-const hamburger = document.getElementById("hamburger");
-const nav = document.getElementById("navMenu");
 
-hamburger.addEventListener("click", () => {
-  nav.classList.toggle("active");
-  hamburger.classList.toggle("active"); // for animation
-});
-
-document.addEventListener("click", (e) => {
-  if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
-    nav.classList.remove("active");
-    hamburger.classList.remove("active");
-  }
-});
-</script>
 </body>
 </html>

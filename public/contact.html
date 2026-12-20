@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+
   <link rel="icon" type="image/x-icon" href="/image/favicon.ico">
   <link rel="shortcut icon" href="/image/favicon.ico">
 
@@ -30,24 +30,26 @@
 }
 </script>
 
+  <link rel="stylesheet" href="sp-public.css">
+  <script defer src="sp-public.js"></script>
 </head>
 <body>
 
 <header class="header">
   <div class="container header-flex">
     <a href="index.html" class="brand">
-      <img src="image/logo.png" class="logo-img">
+      <img src="image/logo.png" class="logo-img" alt="">
       <div>
         <div class="brand-title">SP Engineering & Consultancy</div>
         <span>A COMPLETE MEP SOLUTIONS</span>
       </div>
     </a>
         <!-- HAMBURGER -->
-    <div class="hamburger" id="hamburger">
+    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
-    </div>
+    </button>
     <nav id="navMenu">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -55,7 +57,7 @@
       <a href="digital-solutions.html">Digital Solutions</a>
       <a href="career.html">Career</a>
       <a href="reviews.html">Reviews</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" aria-current="page">Contact</a>
     </nav>
   </div>
 </header>
@@ -100,13 +102,13 @@
               <h3>Prakash K</h3>
               <p class="designation">Managing Director – Operations & Statutory Affairs</p>
               <div class="contact-item">
-                <span class="icon">📧</span>
-                <span class="text">md@spengineeringandconsultancy.com</span>
+                <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
               </div>
 
               <div class="contact-item">
-                <span class="icon">📞</span>
-                <span class="text">+91 9769755009</span>
+                <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
               </div>
             </div>
 
@@ -125,13 +127,13 @@
               <h3>Rakesh A</h3>
               <p class="designation">Head – Business Development & Liaison</p>
               <div class="contact-item">
-                <span class="icon">📧</span>
-                <span class="text">bd@spengineeringandconsultancy.com</span>
+                <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
               </div>
 
               <div class="contact-item">
-                <span class="icon">📞</span>
-                <span class="text">+91 9003218716</span>
+                <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
               </div>
             </div>
 
@@ -150,13 +152,13 @@
               <h3>Abrar Ahmed M</h3>
               <p class="designation">Head – Design & Project Execution</p>
               <div class="contact-item">
-                <span class="icon">📧</span>
-                <span class="text">design@spengineeringandconsultancy.com</span>
+                <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
               </div>
 
               <div class="contact-item">
-                <span class="icon">📞</span>
-                <span class="text">+91 8015519144</span>
+                <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
               </div>
             </div>
 
@@ -242,7 +244,8 @@
               Our team will respond within one working day.
             </p>
 
-          </form>
+            <p role="alert" class="form-error"></p>
+        </form>
 
         </div>
 
@@ -276,6 +279,7 @@
         <li><a href="services.html">Services</a></li>
         <li><a href="digital-solutions.html">Digital Solutions</a></li>
         <li><a href="career.html">Career</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -285,40 +289,41 @@
       <h4>Contact</h4>
 
       <div class="contact-item">
-        <span class="icon">📍</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
         <span class="text">Chennai, India</span>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">md@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">bd@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">design@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9769755009</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9003218716</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 8015519144</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
       </div>
     </div>
+
 
     <!-- Column 4: CTA + Hours -->
     <div class="footer-cta">
@@ -336,23 +341,11 @@
   </div>
 
   <div class="footer-bottom">
-    © 2025 SP Engineering Consultancy. All rights reserved.
+    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
   </div>
 </footer>
 
-<script>
-  const footer = document.querySelector('.reveal-footer');
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        footer.classList.add('active');
-      }
-    });
-  }, { threshold: 0.2 });
-
-  observer.observe(footer);
-</script>
 
 
 <!-- SUCCESS MODAL -->
@@ -378,41 +371,39 @@ function closeSuccessModal() {
 document.getElementById("contactForm").addEventListener("submit", async function (e) {
   e.preventDefault();
 
-  const formData = new FormData(this);
+  const button = this.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Submitting...';
+  this.querySelector('[role="alert"]').textContent = '';
+  try {
+    const formData = new FormData(this);
 
-  const response = await fetch("/contact-inquiry", {
-    method: "POST",
-    body: new URLSearchParams(formData)
-  });
+    const response = await fetch("/contact-inquiry", {
+      method: "POST",
+      body: new URLSearchParams(formData)
+    });
 
-  const result = await response.json();
+    const result = await response.json();
 
-  if (result.success) {
-    showSuccessModal(
-      "Inquiry Sent",
-      "Thank you for contacting us. Our team will respond within one working day."
-    );
-    this.reset();
-  } else {
-    alert("Inquiry submission failed. Please try again.");
+    if (response.ok && result.success) {
+      showSuccessModal(
+        "Inquiry Sent",
+        "Thank you for contacting us. Our team will respond within one working day."
+      );
+      this.reset();
+    } else {
+      throw new Error();
+    }
+  } catch {
+    this.querySelector('[role="alert"]').textContent = "Inquiry submission failed. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
   }
 });
 </script>
-<script>
-const hamburger = document.getElementById("hamburger");
-const nav = document.getElementById("navMenu");
 
-hamburger.addEventListener("click", () => {
-  nav.classList.toggle("active");
-  hamburger.classList.toggle("active"); // for animation
-});
-
-document.addEventListener("click", (e) => {
-  if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
-    nav.classList.remove("active");
-    hamburger.classList.remove("active");
-  }
-});
-</script>
 </body>
 </html>

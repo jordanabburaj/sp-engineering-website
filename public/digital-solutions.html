@@ -8,31 +8,12 @@
   <meta name="description" content="Professional website development and digital solutions in Chennai. Clean, responsive and business-focused websites.">
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+
   <link rel="icon" href="/image/favicon.ico">
 
-  <style>
-    /* 🔥 SPACING FIX */
-    .services { padding: 40px 0; }
-    .services + .services { padding-top: 10px; }
-    .commitment { margin-top: 0; padding-top: 20px; }
 
-    /* 🔥 LANDSCAPE IMAGE FIX */
-    .service-image {
-      width: 100%;
-      max-width: 600px;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-radius: 16px;
-    }
-
-    .service-image img,
-    .service-slide {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  </style>
+  <link rel="stylesheet" href="sp-public.css">
+  <script defer src="sp-public.js"></script>
 </head>
 
 <body>
@@ -47,16 +28,16 @@
       </div>
     </a>
         <!-- HAMBURGER -->
-    <div class="hamburger" id="hamburger">
+    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
-    </div>      
+    </button>
     <nav id="navMenu">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="services.html">Services</a>
-      <a href="digital-solutions.html">Digital Solutions</a>
+      <a href="digital-solutions.html" aria-current="page">Digital Solutions</a>
       <a href="career.html">Career</a>
       <a href="reviews.html">Reviews</a>
       <a href="contact.html">Contact</a>
@@ -144,6 +125,7 @@
     <div class="service-list">
 
       <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M6 6.5h.1M9 6.5h.1M7 13h4M7 16h9"/></svg>
         <h4>Website Development</h4>
         <p>
           Custom-built static and dynamic websites, business portals,
@@ -153,6 +135,7 @@
       </div>
 
       <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h13v4M3 5v12h8M7 17v3M5 20h5M14 10h7v11h-7zM17 18h1"/></svg>
         <h4>Responsive Web Design</h4>
         <p>
           Fully responsive designs optimized for mobile, tablet, and desktop,
@@ -161,6 +144,7 @@
       </div>
 
       <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
         <h4>UI / UX Engineering</h4>
         <p>
           User-focused design with modern UI principles, intuitive navigation,
@@ -169,6 +153,7 @@
       </div>
 
       <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 16 4-7 7-4zM12 12l8 8M8 19l-2 3M19 8l3-2"/></svg>
         <h4>Digital Branding</h4>
         <p>
           Logo design, brand identity, digital creatives, and marketing assets
@@ -177,6 +162,7 @@
       </div>
 
       <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
         <h4>Web Applications</h4>
         <p>
           Custom dashboards, admin panels, and interactive applications
@@ -185,6 +171,7 @@
       </div>
 
       <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 12l3-3 2 2 3-4"/></svg>
         <h4>SEO & Performance Optimization</h4>
         <p>
           Speed optimization, SEO-ready structure, and performance tuning
@@ -270,6 +257,7 @@
         <li><a href="services.html">Services</a></li>
         <li><a href="digital-solutions.html">Digital Solutions</a></li>
         <li><a href="career.html">Career</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -279,40 +267,41 @@
       <h4>Contact</h4>
 
       <div class="contact-item">
-        <span class="icon">📍</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
         <span class="text">Chennai, India</span>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">md@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">bd@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">design@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9769755009</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9003218716</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 8015519144</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
       </div>
     </div>
+
 
     <!-- Column 4: CTA + Hours -->
     <div class="footer-cta">
@@ -330,7 +319,7 @@
   </div>
 
   <div class="footer-bottom">
-    © 2025 SP Engineering Consultancy. All rights reserved.
+    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
   </div>
 </footer>
 
@@ -342,49 +331,9 @@
         alt="WhatsApp">
 </a>
 
-<script>
-document.querySelectorAll(".service-slider").forEach(slider => {
-  const slides = slider.querySelectorAll(".service-slide");
-  let index = 0;
 
-  if (slides.length <= 1) return;
 
-  setInterval(() => {
-    slides[index].classList.remove("active");
-    index = (index + 1) % slides.length;
-    slides[index].classList.add("active");
-  }, 4000);
-});
-</script>
 
-<script>
-const footer = document.querySelector('.reveal-footer');
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      footer.classList.add('active');
-    }
-  });
-}, { threshold: 0.2 });
-
-observer.observe(footer);
-</script>
-<script>
-const hamburger = document.getElementById("hamburger");
-const nav = document.getElementById("navMenu");
-
-hamburger.addEventListener("click", () => {
-  nav.classList.toggle("active");
-  hamburger.classList.toggle("active"); // for animation
-});
-
-document.addEventListener("click", (e) => {
-  if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
-    nav.classList.remove("active");
-    hamburger.classList.remove("active");
-  }
-});
-</script>
 </body>
 </html>

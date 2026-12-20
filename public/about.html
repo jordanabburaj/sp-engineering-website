@@ -8,34 +8,37 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+
   <link rel="icon" type="image/x-icon" href="/image/favicon.ico">
   <link rel="shortcut icon" href="/image/favicon.ico">
 
+  <link rel="stylesheet" href="sp-public.css">
+  <script defer src="sp-public.js"></script>
 </head>
 <body class="about-page">
 
 <header class="header">
   <div class="container header-flex">
     <a href="index.html" class="brand">
-      <img src="image/logo.png" class="logo-img">
+      <img src="image/logo.png" class="logo-img" alt="">
       <div>
         <div class="brand-title">SP Engineering & Consultancy</div>
         <span>A COMPLETE MEP SOLUTIONS</span>
       </div>
     </a>
         <!-- HAMBURGER -->
-    <div class="hamburger" id="hamburger">
+    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
-    </div>  
+    </button>
     <nav id="navMenu">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
+      <a href="about.html" aria-current="page">About</a>
       <a href="services.html">Services</a>
       <a href="digital-solutions.html">Digital Solutions</a>
       <a href="career.html">Career</a>
+      <a href="reviews.html">Reviews</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
@@ -63,10 +66,22 @@
         </p>
 
         <ul class="about-points">
-          <li>✔ Design & Build MEP Contracting</li>
-          <li>✔ Electrical, Mechanical & PHE Systems</li>
-          <li>✔ TNEB & Statutory Liaison Services</li>
-          <li>✔ Safety, Compliance & Quality Focus</li>
+          <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg>
+              <span>Design & Build MEP Contracting</span>
+            </li>
+          <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              <span>Electrical, Mechanical & PHE Systems</span>
+            </li>
+          <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-6 10 6H2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>
+              <span>TNEB & Statutory Liaison Services</span>
+            </li>
+          <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM12 7l3 4-3 4-3-4z"/></svg>
+              <span>Safety, Compliance & Quality Focus</span>
+            </li>
         </ul>
       </div>
 
@@ -77,7 +92,7 @@
           <img src="image/elec06.png" class="slide" alt="Project Image 4">
           <img src="image/Pro003.jpg" class="slide" alt="Project Image 3">
           <img src="image/about01.png" class="slide" alt="Project Image 2">
-          
+
         </div>
       </div>
 
@@ -156,16 +171,32 @@
     </div>
   </section>
 
+  <div class="container team-layout"><div>
   <!-- OUR APPROACH -->
   <section class="about">
     <div class="container">
       <h2>Our Approach</h2>
       <ul class="about-points">
-        <li>✔ Structured Design & Build methodology for MEP systems</li>
-        <li>✔ Integrated coordination between design, execution, and liaisoning</li>
-        <li>✔ Strong regulatory compliance and statutory approval management</li>
-        <li>✔ Cost-conscious engineering without compromising quality</li>
-        <li>✔ Focused project planning to ensure safety and timely delivery</li>
+        <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+              <span>Structured Design & Build methodology for MEP systems</span>
+            </li>
+        <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 21v-2q0-4 7-4t7 4v2M16 5a3.5 3.5 0 0 1 0 7M17 15q5 0 5 5"/></svg>
+              <span>Integrated coordination between design, execution, and liaisoning</span>
+            </li>
+        <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-6 10 6H2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>
+              <span>Strong regulatory compliance and statutory approval management</span>
+            </li>
+        <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M16 12a4 4 0 1 1-4-4M12 12 21 3m-4 0h4v4"/></svg>
+              <span>Cost-conscious engineering without compromising quality</span>
+            </li>
+        <li class="detail-row">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></svg>
+              <span>Focused project planning to ensure safety and timely delivery</span>
+            </li>
       </ul>
     </div>
   </section>
@@ -184,6 +215,7 @@
     </div>
   </section>
 
+  </div>
   <div class="about-portrait-float">
     <div class="slider portrait-slider">
       <img src="image/team1.jpg" class="slide active" alt="Team Image 1">
@@ -196,6 +228,7 @@
   </div>
 
 
+  </div>
 </main>
 
 <footer class="footer reveal-footer">
@@ -232,38 +265,38 @@
       <h4>Contact</h4>
 
       <div class="contact-item">
-        <span class="icon">📍</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
         <span class="text">Chennai, India</span>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">md@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">bd@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">design@spengineeringandconsultancy.com</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9769755009</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 9003218716</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">+91 8015519144</span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
       </div>
     </div>
 
@@ -284,81 +317,13 @@
   </div>
 
   <div class="footer-bottom">
-    © 2025 SP Engineering Consultancy. All rights reserved.
+    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
   </div>
 </footer>
 
-<script>
-  /* ===== SLIDER TIMING (ONE SOURCE OF TRUTH) ===== */
-  const SLIDE_INTERVAL = 4000; // 4 seconds (same for both)
 
-  /* ===== TOP ABOUT SLIDER ===== */
-  const topSlides = document.querySelectorAll(".about-slider .slide");
-  let topIndex = 0;
 
-  if (topSlides.length > 0) {
-    setInterval(() => {
-      topSlides[topIndex].classList.remove("active");
-      topIndex = (topIndex + 1) % topSlides.length;
-      topSlides[topIndex].classList.add("active");
-    }, SLIDE_INTERVAL);
-  }
 
-  /* ===== PORTRAIT (BOTTOM) SLIDER ===== */
-  const portraitSlides = document.querySelectorAll(".portrait-slider .slide");
-  let portraitIndex = 0;
 
-  if (portraitSlides.length > 0) {
-    setInterval(() => {
-      portraitSlides[portraitIndex].classList.remove("active");
-      portraitIndex = (portraitIndex + 1) % portraitSlides.length;
-      portraitSlides[portraitIndex].classList.add("active");
-    }, SLIDE_INTERVAL);
-  }
-
-  /* ===== FADE-IN (IMAGE ONLY) ===== */
-  const faders = document.querySelectorAll(".about-slider.fade-in");
-
-  const appearObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-      }
-    });
-  }, { threshold: 0.3 });
-
-  faders.forEach(el => appearObserver.observe(el));
-</script>
-
-<script>
-  /* ===== FOOTER ANIMATION ===== */
-  const footer = document.querySelector('.reveal-footer');
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        footer.classList.add('active');
-      }
-    });
-  }, { threshold: 0.2 });
-
-  observer.observe(footer);
-</script>
-<script>
-const hamburger = document.getElementById("hamburger");
-const nav = document.getElementById("navMenu");
-
-hamburger.addEventListener("click", () => {
-  nav.classList.toggle("active");
-  hamburger.classList.toggle("active"); // for animation
-});
-
-document.addEventListener("click", (e) => {
-  if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
-    nav.classList.remove("active");
-    hamburger.classList.remove("active");
-  }
-});
-</script>
 </body>
 </html>

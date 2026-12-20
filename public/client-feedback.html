@@ -322,9 +322,11 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="sp-public.css">
+  <script defer src="sp-public.js"></script>
 </head>
 
-<body>
+<body class="feedback-page">
 
   <main class="feedback-wrapper">
 
@@ -502,6 +504,7 @@
             published on our website.
           </p>
 
+          <p role="alert" class="form-error"></p>
         </form>
 
       </div>
@@ -579,6 +582,8 @@
         const submitButton =
           document.getElementById("submitButton");
 
+        if (submitButton.disabled) return;
+        form.querySelector('[role="alert"]').textContent = "";
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
 
@@ -632,7 +637,7 @@
           document
             .getElementById("reviewSuccess")
             .scrollIntoView({
-              behavior: "smooth",
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
               block: "center"
             });
 
@@ -643,10 +648,8 @@
             error
           );
 
-          alert(
-            "Feedback submission failed:\n\n" +
-            error.message
-          );
+          form.querySelector('[role="alert"]').textContent = "Feedback submission failed:\n\n" +
+            error.message;
 
         } finally {
 

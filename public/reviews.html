@@ -20,10 +20,12 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css">
+
 
   <link rel="icon" type="image/x-icon" href="/image/favicon.ico">
   <link rel="shortcut icon" href="/image/favicon.ico">
+  <link rel="stylesheet" href="sp-public.css">
+  <script defer src="sp-public.js"></script>
 </head>
 
 <body>
@@ -58,11 +60,11 @@
 
     <!-- HAMBURGER -->
 
-    <div class="hamburger" id="hamburger">
+    <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span>
       <span></span>
       <span></span>
-    </div>
+    </button>
 
     <!-- NAVIGATION -->
 
@@ -78,7 +80,7 @@
 
       <a href="career.html">Career</a>
 
-      <a href="reviews.html" class="active-page">Reviews</a>
+      <a href="reviews.html" aria-current="page" class="active-page">Reviews</a>
 
       <a href="contact.html">Contact</a>
 
@@ -147,7 +149,7 @@
         </p>
 
     </div>
-
+    </div>
   </section>
 
 
@@ -313,6 +315,7 @@
             Your feedback may be published on our website after review.
           </p>
 
+          <p role="alert" class="form-error"></p>
         </form>
         <div
             id="reviewSuccess"
@@ -400,182 +403,93 @@
 ========================= -->
 
 <footer class="footer reveal-footer">
-
   <div class="container footer-grid">
 
-
-    <!-- ABOUT -->
-
+    <!-- Column 1: About -->
     <div class="footer-about">
-
-      <h3>
-        SP Engineering Consultancy
-      </h3>
-
+      <h3>SP Engineering Consultancy</h3>
       <p>
-        SP Engineering Consultancy delivers compliant, efficient,
-        and reliable MEP engineering and statutory liaison solutions.
-        With strong technical expertise and hands-on coordination
-        with authorities, we ensure smooth approvals, reduced client
-        effort, and seamless project execution from planning to
-        final clearance.
+        SP Engineering Consultancy delivers compliant, efficient, and reliable
+        MEP engineering and statutory liaison solutions. With strong technical
+        expertise and hands-on coordination with authorities, we ensure smooth
+        approvals, reduced client effort, and seamless project execution from
+        planning to final clearance.
       </p>
-
     </div>
 
-
-    <!-- QUICK LINKS -->
-
+    <!-- Column 2: Quick Links -->
     <div class="footer-links">
-
-      <h4>
-        Quick Links
-      </h4>
-
+      <h4>Quick Links</h4>
       <ul>
-
-        <li>
-          <a href="index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="about.html">About</a>
-        </li>
-
-        <li>
-          <a href="services.html">Services</a>
-        </li>
-
-        <li>
-          <a href="digital-solutions.html">
-            Digital Solutions
-          </a>
-        </li>
-
-        <li>
-          <a href="career.html">Career</a>
-        </li>
-
-        <li>
-          <a href="reviews.html">Reviews</a>
-        </li>
-
-        <li>
-          <a href="contact.html">Contact</a>
-        </li>
-
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="digital-solutions.html">Digital Solutions</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
-
     </div>
 
-
-    <!-- CONTACT -->
-
+    <!-- Column 3: Contact -->
     <div class="footer-contact">
-
-      <h4>
-        Contact
-      </h4>
+      <h4>Contact</h4>
 
       <div class="contact-item">
-        <span class="icon">📍</span>
-        <span class="text">
-          Chennai, India
-        </span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10Q19 15 12 22Q5 15 5 10a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
+        <span class="text">Chennai, India</span>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">
-          md@spengineeringandconsultancy.com
-        </span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:md@spengineeringandconsultancy.com">md@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">
-          bd@spengineeringandconsultancy.com
-        </span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:bd@spengineeringandconsultancy.com">bd@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📧</span>
-        <span class="text">
-          design@spengineeringandconsultancy.com
-        </span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M3 7l9 6 9-6"/></svg></span>
+        <a class="text" href="mailto:design@spengineeringandconsultancy.com">design@spengineeringandconsultancy.com</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">
-          +91 9769755009
-        </span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919769755009">+91 9769755009</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">
-          +91 9003218716
-        </span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+919003218716">+91 9003218716</a>
       </div>
 
       <div class="contact-item">
-        <span class="icon">📞</span>
-        <span class="text">
-          +91 8015519144
-        </span>
+        <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/></svg></span>
+        <a class="text" href="tel:+918015519144">+91 8015519144</a>
       </div>
-
     </div>
 
 
-    <!-- CTA -->
-
+    <!-- Column 4: CTA + Hours -->
     <div class="footer-cta">
-
-      <h4>
-        Consultation
-      </h4>
-
-      <p>
-        Discuss your project requirements with our experts.
-      </p>
-
-      <a
-        href="contact.html"
-        class="footer-btn"
-      >
-        Request Consultation
-      </a>
+      <h4>Consultation</h4>
+      <p>Discuss your project requirements with our experts.</p>
+      <a href="contact.html" class="footer-btn">Request Consultation</a>
 
       <div class="office-hours">
-
-        <strong>
-          Office Hours
-        </strong>
-
-        <p>
-          Mon – Sat: 9:30 AM – 6:30 PM
-        </p>
-
-        <p>
-          Sunday: Closed
-        </p>
-
+        <strong>Office Hours</strong>
+        <p>Mon – Sat: 9:30 AM – 6:30 PM</p>
+        <p>Sunday: Closed</p>
       </div>
-
     </div>
 
   </div>
 
-
   <div class="footer-bottom">
-
-    © 2025 SP Engineering Consultancy.
-    All rights reserved.
-
+    © <span data-year>2026</span> SP Engineering Consultancy. All rights reserved.
   </div>
-
 </footer>
 
 
@@ -583,70 +497,14 @@
      FOOTER ANIMATION
 ========================= -->
 
-<script>
 
-const footer =
-  document.querySelector('.reveal-footer');
-
-const observer =
-  new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        footer.classList.add('active');
-
-      }
-
-    });
-
-  }, { threshold: 0.2 });
-
-
-observer.observe(footer);
-
-</script>
 
 
 <!-- =========================
      MOBILE NAVIGATION
 ========================= -->
 
-<script>
 
-const hamburger =
-  document.getElementById("hamburger");
-
-const nav =
-  document.getElementById("navMenu");
-
-
-hamburger.addEventListener("click", () => {
-
-  nav.classList.toggle("active");
-
-  hamburger.classList.toggle("active");
-
-});
-
-
-document.addEventListener("click", (e) => {
-
-  if (
-    !nav.contains(e.target) &&
-    !hamburger.contains(e.target)
-  ) {
-
-    nav.classList.remove("active");
-
-    hamburger.classList.remove("active");
-
-  }
-
-});
-
-</script>
 <script>
 document
   .getElementById("reviewForm")
@@ -659,6 +517,8 @@ document
     const submitButton =
       form.querySelector("button[type='submit']");
 
+    if (submitButton.disabled) return;
+    form.querySelector('[role="alert"]').textContent = "";
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
 
@@ -716,7 +576,7 @@ document
       reviewSuccess.style.display = "block";
 
       reviewSuccess.scrollIntoView({
-        behavior: "smooth",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "center"
       });
 
@@ -727,10 +587,8 @@ document
         error
       );
 
-      alert(
-        "Review submission failed:\n\n" +
-        error.message
-      );
+      form.querySelector('[role="alert"]').textContent = "Review submission failed:\n\n" +
+        error.message;
 
     } finally {
 
