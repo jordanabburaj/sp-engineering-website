@@ -161,9 +161,6 @@ app.post("/admin/login", adminLoginLimiter, async (req, res) => {
 
     const { username, password } = req.body;
 
-    console.log("🔐 Admin login attempt:", username);
-
-
     if (!username || !password) {
 
       return res.status(400).json({
@@ -183,17 +180,6 @@ app.post("/admin/login", adminLoginLimiter, async (req, res) => {
         password,
         process.env.ADMIN_PASSWORD_HASH
       );
-
-
-    console.log(
-      "Username correct:",
-      usernameMatches
-    );
-
-    console.log(
-      "Password correct:",
-      passwordMatches
-    );
 
 
     if (!usernameMatches || !passwordMatches) {
@@ -217,10 +203,7 @@ app.post("/admin/login", adminLoginLimiter, async (req, res) => {
 
       if (err) {
 
-        console.error(
-          "❌ Session save error:",
-          err
-        );
+        console.error("Session save failed.");
 
         return res.status(500).json({
           success: false,
@@ -230,21 +213,6 @@ app.post("/admin/login", adminLoginLimiter, async (req, res) => {
       }
 
 
-      console.log(
-        "✅ Admin session created"
-      );
-
-      console.log(
-        "Session ID:",
-        req.sessionID
-      );
-
-      console.log(
-        "Session admin:",
-        req.session.isAdmin
-      );
-
-
       return res.json({
         success: true,
         message: "Login successful."
@@ -252,12 +220,9 @@ app.post("/admin/login", adminLoginLimiter, async (req, res) => {
 
     });
 
-  } catch (err) {
+  } catch {
 
-    console.error(
-      "❌ Admin login error:",
-      err
-    );
+    console.error("Admin login failed.");
 
     return res.status(500).json({
       success: false,
@@ -279,10 +244,7 @@ app.post("/admin/logout", (req, res) => {
 
     if (err) {
 
-      console.error(
-        "❌ Logout error:",
-        err
-      );
+      console.error("Logout failed.");
 
       return res.status(500).json({
         success: false,
